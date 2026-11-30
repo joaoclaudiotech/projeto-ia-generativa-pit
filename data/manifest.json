@@ -1,0 +1,102 @@
+{
+    "project": "IA Generativa - PIT",
+    "manifest_version": "1.0",
+    "created_at": "2026-11-30",
+    "description": "Manifesto de proveniência, licenciamento, integridade e preparação dos dados utilizados no modelo generativo condicional de nomes.",
+    "raw_sources": [
+        {
+            "name": "Theographic Bible Metadata",
+            "local_file": "data/raw/theographic_people.json",
+            "format": "JSON",
+            "records_in_source_file": 3067,
+            "records_used_after_cleaning": 1796,
+            "source_api": "https://bible.helloao.org/api/d/theographic/people.json",
+            "documentation": "https://bible.helloao.org/docs/pt/reference/datasets/",
+            "original_project": "https://github.com/robertrouse/theographic-bible-metadata",
+            "license": "CC BY-SA 4.0",
+            "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "attribution": "Theographic Bible Metadata, Robert Rouse e colaboradores. Dados disponibilizados pela Free Use Bible API, com adaptações para o formato da API.",
+            "processing_notes": "Foram selecionados registros de nomes próprios, removidos registros não pessoais e duplicatas. A extração prioriza o primeiro nome pessoal.",
+            "sha256": "d7200cc23330d3f53f6c6d1acf4a510d3f6be432e9bcd71f43c26373483fdafc"
+        },
+        {
+            "name": "IBGE Nomes no Brasil 2022",
+            "local_file": "data/raw/ibge_name_ranking.parquet",
+            "format": "Parquet",
+            "records_in_source_file": 330059,
+            "columns": [
+                "name_text",
+                "name_type",
+                "frequency",
+                "percentage",
+                "rank"
+            ],
+            "compiler": "Gabriel Lobo (@olob0)",
+            "dataset_url": "https://huggingface.co/datasets/olob0/ibge-nomes-no-brasil-2022",
+            "original_source": "IBGE - Censo Demográfico 2022",
+            "original_source_url": "https://censo2022.ibge.gov.br/nomes/",
+            "license": "CC BY 4.0 (compilação)",
+            "license_url": "https://creativecommons.org/licenses/by/4.0/",
+            "original_data_license_notes": "A página da compilação informa que os dados originais do IBGE são de domínio público e que a licença CC BY 4.0 se refere à organização e estruturação da compilação.",
+            "processing_notes": "Foram selecionados somente registros com name_type = given. Os nomes foram classificados conforme a frequência.",
+            "sha256": "635691d3ce52eb59c242ecb886dbaab62b4b42e6bed4b4f1766f8c6725636c64"
+        }
+    ],
+    "preparation": {
+        "script": "src/data/prepare_data.py",
+        "normalization": [
+            "Unicode NFC",
+            "remoção de espaços nas extremidades",
+            "redução de espaços consecutivos",
+            "normalização para comparação sem distinção de caixa",
+            "deduplicação"
+        ],
+        "random_seed": 42,
+        "split_method": "SHA-256 agrupado por nome normalizado, com proporções aproximadas de 80/10/10",
+        "ibge_frequency_thresholds": {
+            "popular": "frequency >= 95",
+            "intermediario": "35 <= frequency < 95",
+            "menos_comum": "frequency < 35"
+        },
+        "special_ibge_names_preserved": [
+            "na",
+            "nan"
+        ]
+    },
+    "dataset": {
+        "total_records": 130254,
+        "unique_names": 129837,
+        "records_by_source": {
+            "theographic": 1796,
+            "ibge": 128458
+        },
+        "theographic_cleaning": {
+            "original_proper_name_records": 3042,
+            "excluded_non_personal_records": 14,
+            "duplicates_removed": 1232,
+            "final_records": 1796
+        },
+        "split_distribution": {
+            "train": 104044,
+            "validation": 13108,
+            "test": 13102
+        },
+        "no_name_leakage": true
+    },
+    "outputs": {
+        "processed_csv": "data/processed/names_processed.csv",
+        "processed_parquet": "data/processed/names_processed.parquet",
+        "train_csv": "data/curated/names_train.csv",
+        "validation_csv": "data/curated/names_validation.csv",
+        "test_csv": "data/curated/names_test.csv",
+        "dataset_summary": "reports/metrics/dataset_summary.json"
+    },
+    "limitations": [
+        "A fonte Theographic contém nomes bíblicos em inglês.",
+        "A extração do primeiro nome pode descartar partes de nomes compostos.",
+        "Os dados do IBGE representam frequências censitárias, não uma distribuição completa de todos os nomes existentes.",
+        "Os limites de frequência usados para classificar os nomes são critérios definidos neste projeto.",
+        "O conjunto de dados não representa toda a diversidade cultural, regional ou linguística dos nomes.",
+        "Os nomes gerados pelo modelo são sintéticos e não têm sua existência ou autenticidade garantida."
+    ]
+}

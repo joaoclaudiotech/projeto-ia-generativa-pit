@@ -1,0 +1,5 @@
+outs:
+- md5: 9b6ca52945434ddeb116a9d0fc297e5e
+  size: 2133116
+  hash: md5
+  path: names_processed.parquet

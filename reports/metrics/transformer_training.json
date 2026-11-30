@@ -1,0 +1,219 @@
+{
+    "model": "conditional_transformer",
+    "seed": 42,
+    "device": "cpu",
+    "vocab_size": 36,
+    "parameters": 28836,
+    "architecture": {
+        "d_model": 32,
+        "n_heads": 4,
+        "n_layers": 2,
+        "context_length": 32,
+        "dropout": 0.1
+    },
+    "training": {
+        "epochs_configured": 12,
+        "best_epoch": 12,
+        "batch_size": 128,
+        "learning_rate": 0.0003,
+        "weight_decay": 0.01,
+        "patience": 4,
+        "best_validation_macro_loss": 2.0873928298519173
+    },
+    "test_metrics": {
+        "token_loss": 2.031514644631834,
+        "macro_loss": 2.0820831661694177,
+        "condition_losses": {
+            "biblico|masculino": 2.1785957901566118,
+            "biblico|feminino": 2.0486695766448975,
+            "brasileiro|popular": 2.011583037132349,
+            "brasileiro|intermediario": 2.071864861188616,
+            "brasileiro|menos_comum": 2.099702565724613
+        }
+    },
+    "generated_examples": {
+        "biblico|masculino": [
+            "arah",
+            "sobai",
+            "abianah"
+        ],
+        "biblico|feminino": [
+            "jorah",
+            "sothoni",
+            "jura"
+        ],
+        "brasileiro|popular": [
+            "raylane",
+            "euvise",
+            "deine"
+        ],
+        "brasileiro|intermediario": [
+            "elaisine",
+            "cluildey",
+            "elica"
+        ],
+        "brasileiro|menos_comum": [
+            "eliners",
+            "edecis",
+            "rondisi"
+        ]
+    },
+    "history": [
+        {
+            "epoch": 1,
+            "train_balanced_loss": 2.5994122615208295,
+            "validation_macro_loss": 2.3201966474872067,
+            "validation_token_loss": 2.3035480656989593,
+            "validation_by_condition": {
+                "biblico|masculino": 2.348079884546043,
+                "biblico|feminino": 2.3130582173665366,
+                "brasileiro|popular": 2.281595527152234,
+                "brasileiro|intermediario": 2.32234907333792,
+                "brasileiro|menos_comum": 2.3359005350332995
+            }
+        },
+        {
+            "epoch": 2,
+            "train_balanced_loss": 2.2943683977720304,
+            "validation_macro_loss": 2.2251389682858913,
+            "validation_token_loss": 2.193126270129941,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2492248715733636,
+                "biblico|feminino": 2.2431793212890625,
+                "brasileiro|popular": 2.171265101251806,
+                "brasileiro|intermediario": 2.2216469313673555,
+                "brasileiro|menos_comum": 2.2403786159478702
+            }
+        },
+        {
+            "epoch": 3,
+            "train_balanced_loss": 2.238689224767023,
+            "validation_macro_loss": 2.1869509703516337,
+            "validation_token_loss": 2.14607623886806,
+            "validation_by_condition": {
+                "biblico|masculino": 2.224337380313309,
+                "biblico|feminino": 2.2005935668945313,
+                "brasileiro|popular": 2.1277269548126987,
+                "brasileiro|intermediario": 2.181082316375518,
+                "brasileiro|menos_comum": 2.2010146333621097
+            }
+        },
+        {
+            "epoch": 4,
+            "train_balanced_loss": 2.2146738363125347,
+            "validation_macro_loss": 2.1737286928372046,
+            "validation_token_loss": 2.11201145073135,
+            "validation_by_condition": {
+                "biblico|masculino": 2.222868022128675,
+                "biblico|feminino": 2.231672159830729,
+                "brasileiro|popular": 2.092965974845035,
+                "brasileiro|intermediario": 2.1522797439226284,
+                "brasileiro|menos_comum": 2.1688575634589564
+            }
+        },
+        {
+            "epoch": 5,
+            "train_balanced_loss": 2.186978000289479,
+            "validation_macro_loss": 2.151598729354875,
+            "validation_token_loss": 2.09837945713855,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1914601523495283,
+                "biblico|feminino": 2.2023462931315105,
+                "brasileiro|popular": 2.0731953247294963,
+                "brasileiro|intermediario": 2.1343479100357547,
+                "brasileiro|menos_comum": 2.1566439665280854
+            }
+        },
+        {
+            "epoch": 6,
+            "train_balanced_loss": 2.1769953545784895,
+            "validation_macro_loss": 2.1353047312473565,
+            "validation_token_loss": 2.0848985007570424,
+            "validation_by_condition": {
+                "biblico|masculino": 2.170943626990685,
+                "biblico|feminino": 2.167432912190755,
+                "brasileiro|popular": 2.0662458133280674,
+                "brasileiro|intermediario": 2.1252788036744574,
+                "brasileiro|menos_comum": 2.146622500052819
+            }
+        },
+        {
+            "epoch": 7,
+            "train_balanced_loss": 2.166770110149192,
+            "validation_macro_loss": 2.1356474787815776,
+            "validation_token_loss": 2.0731201276297853,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1694951254940595,
+                "biblico|feminino": 2.215398915608724,
+                "brasileiro|popular": 2.0480070287451295,
+                "brasileiro|intermediario": 2.111364964421907,
+                "brasileiro|menos_comum": 2.1339713596380676
+            }
+        },
+        {
+            "epoch": 8,
+            "train_balanced_loss": 2.1562412341781005,
+            "validation_macro_loss": 2.120768833976981,
+            "validation_token_loss": 2.0578893888654983,
+            "validation_by_condition": {
+                "biblico|masculino": 2.163182049813355,
+                "biblico|feminino": 2.179957326253255,
+                "brasileiro|popular": 2.036398682946415,
+                "brasileiro|intermediario": 2.1022734483334986,
+                "brasileiro|menos_comum": 2.122032662538382
+            }
+        },
+        {
+            "epoch": 9,
+            "train_balanced_loss": 2.149004071816859,
+            "validation_macro_loss": 2.120389861280533,
+            "validation_token_loss": 2.0492750606023815,
+            "validation_by_condition": {
+                "biblico|masculino": 2.162842067741078,
+                "biblico|feminino": 2.199873860677083,
+                "brasileiro|popular": 2.0291950426788365,
+                "brasileiro|intermediario": 2.0945927915946645,
+                "brasileiro|menos_comum": 2.1154455437110022
+            }
+        },
+        {
+            "epoch": 10,
+            "train_balanced_loss": 2.139872871043429,
+            "validation_macro_loss": 2.0971959658507293,
+            "validation_token_loss": 2.039137082860878,
+            "validation_by_condition": {
+                "biblico|masculino": 2.146198520998983,
+                "biblico|feminino": 2.131196467081706,
+                "brasileiro|popular": 2.016617068757346,
+                "brasileiro|intermediario": 2.08508263472008,
+                "brasileiro|menos_comum": 2.1068851376955324
+            }
+        },
+        {
+            "epoch": 11,
+            "train_balanced_loss": 2.1367561701951723,
+            "validation_macro_loss": 2.091017001370461,
+            "validation_token_loss": 2.0313643047331675,
+            "validation_by_condition": {
+                "biblico|masculino": 2.138111407940204,
+                "biblico|feminino": 2.1311822255452473,
+                "brasileiro|popular": 2.008798829599279,
+                "brasileiro|intermediario": 2.078630374410127,
+                "brasileiro|menos_comum": 2.0983621693574466
+            }
+        },
+        {
+            "epoch": 12,
+            "train_balanced_loss": 2.130300047776997,
+            "validation_macro_loss": 2.0873928298519173,
+            "validation_token_loss": 2.0267135987047484,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1354739849384012,
+                "biblico|feminino": 2.126071294148763,
+                "brasileiro|popular": 2.004168229402551,
+                "brasileiro|intermediario": 2.0737861251571963,
+                "brasileiro|menos_comum": 2.0974645156126757
+            }
+        }
+    ]
+}

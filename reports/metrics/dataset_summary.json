@@ -1,0 +1,31 @@
+{
+    "seed": 42,
+    "split_method": "SHA-256 agrupado por nome normalizado, com proporções aproximadas de 80/10/10",
+    "total_records": 130254,
+    "unique_names": 129837,
+    "sources": {
+        "theographic": 1796,
+        "ibge": 128458
+    },
+    "theographic_cleaning": {
+        "original_proper_name_records": 3042,
+        "excluded_non_personal_records": 14,
+        "duplicates_removed": 1232,
+        "final_records": 1796
+    },
+    "split_distribution": {
+        "train": 104044,
+        "validation": 13108,
+        "test": 13102
+    },
+    "ibge_frequency_thresholds": {
+        "popular": "frequency >= 95",
+        "intermediario": "35 <= frequency < 95",
+        "menos_comum": "frequency < 35"
+    },
+    "special_ibge_names_preserved": [
+        "na",
+        "nan"
+    ],
+    "no_name_leakage": true
+}

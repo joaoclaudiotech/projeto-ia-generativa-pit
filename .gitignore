@@ -1,0 +1,41 @@
+# Ambiente virtual: recriavel com requirements.txt, especifico do Windows
+.venv/
+venv/
+
+# Caches gerados
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Segredos (preventivo, nada existe hoje)
+.env
+.env.*
+*.pem
+*.key
+
+# Dados: serao versionados pelo DVC na etapa seguinte, nao pelo Git
+data/raw/
+data/curated/
+data/processed/*.csv
+data/processed/*.parquet
+!data/processed/tokenizer.json
+
+# Rastreamento de experimentos e cache DVC (futuro)
+mlruns/
+mlflow.db
+/.dvc/cache
+
+# Temporarios e backups
+*.tmp
+*.log
+*.bak
+*.swp
+~$*
+
+# Editores e sistema
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini

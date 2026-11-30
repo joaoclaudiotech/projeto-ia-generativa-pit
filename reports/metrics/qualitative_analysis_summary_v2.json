@@ -1,0 +1,275 @@
+{
+    "checkpoint": "models/experiments_v2/transformer_lr_1e-3_v2.pt",
+    "checkpoint_epoch": 11,
+    "validation_macro_loss": 2.0524691200397447,
+    "total_generated": 25,
+    "exact_matches_in_training": 10,
+    "exact_match_rate": 0.4,
+    "matches_in_same_condition": 2,
+    "same_condition_match_rate": 0.08,
+    "condition_mismatches": 8,
+    "generated_duplicates": 0,
+    "artificial_looking_samples": 4,
+    "test_dataset_loaded": false,
+    "per_condition": {
+        "biblico|feminino": {
+            "generated": 5,
+            "exact_matches_in_training": 0,
+            "same_condition_matches": 0
+        },
+        "biblico|masculino": {
+            "generated": 5,
+            "exact_matches_in_training": 1,
+            "same_condition_matches": 0
+        },
+        "brasileiro|intermediario": {
+            "generated": 5,
+            "exact_matches_in_training": 3,
+            "same_condition_matches": 0
+        },
+        "brasileiro|menos_comum": {
+            "generated": 5,
+            "exact_matches_in_training": 4,
+            "same_condition_matches": 0
+        },
+        "brasileiro|popular": {
+            "generated": 5,
+            "exact_matches_in_training": 2,
+            "same_condition_matches": 2
+        }
+    },
+    "samples": [
+        {
+            "condition": "biblico|masculino",
+            "generated_name": "ahiman",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "plausible",
+            "review_note": "Forma coerente com um nome biblico; origem e autenticidade nao foram verificadas externamente."
+        },
+        {
+            "condition": "biblico|masculino",
+            "generated_name": "mahana",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|intermediario",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas pertence a brasileiro/intermediario, nao a biblico/masculino."
+        },
+        {
+            "condition": "biblico|masculino",
+            "generated_name": "abah",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma curta que pode parecer fragmento; associacao biblica nao confirmada."
+        },
+        {
+            "condition": "biblico|masculino",
+            "generated_name": "jaram",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Sonoridade possivel como nome proprio, mas adequacao biblica nao confirmada."
+        },
+        {
+            "condition": "biblico|masculino",
+            "generated_name": "hiaherier",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "artificial",
+            "review_note": "Sequencia longa e pouco natural na leitura; forte indicio de combinacao artificial."
+        },
+        {
+            "condition": "biblico|feminino",
+            "generated_name": "hatrah",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma possivel, mas nao ha confirmacao de adequacao ao perfil biblico feminino."
+        },
+        {
+            "condition": "biblico|feminino",
+            "generated_name": "berah",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma curta com aparencia de nome, mas origem e naturalidade nao verificadas."
+        },
+        {
+            "condition": "biblico|feminino",
+            "generated_name": "zaah",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "artificial",
+            "review_note": "Forma muito curta e pouco informativa; pode ser percebida como fragmento."
+        },
+        {
+            "condition": "biblico|feminino",
+            "generated_name": "zeluh",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "artificial",
+            "review_note": "Grafia e sonoridade incomuns; baixa plausibilidade aparente."
+        },
+        {
+            "condition": "biblico|feminino",
+            "generated_name": "rezel",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma relativamente plausivel, mas sem confirmacao de origem ou categoria."
+        },
+        {
+            "condition": "brasileiro|popular",
+            "generated_name": "joene",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "plausible",
+            "review_note": "Forma possivel em contexto brasileiro; nao foi encontrada no conjunto de treino."
+        },
+        {
+            "condition": "brasileiro|popular",
+            "generated_name": "loriceley",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "artificial",
+            "review_note": "Forma longa, com combinacao de segmentos pouco natural."
+        },
+        {
+            "condition": "brasileiro|popular",
+            "generated_name": "marian",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": true,
+            "qualitative_rating": "training_match_correct_condition",
+            "review_note": "Correspondencia exata no treino e na categoria brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|popular",
+            "generated_name": "denilla",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma possivel como nome proprio, mas nao verificada em fonte externa."
+        },
+        {
+            "condition": "brasileiro|popular",
+            "generated_name": "livane",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": true,
+            "qualitative_rating": "training_match_correct_condition",
+            "review_note": "Correspondencia exata no treino e na categoria brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "generated_name": "jonarda",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma possivel, mas a adequacao a categoria intermediario nao foi comprovada."
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "generated_name": "jamison",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "generated_name": "martana",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Combinacao fonetica possivel, mas naturalidade e categoria nao verificadas."
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "generated_name": "laisa",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "generated_name": "romari",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "generated_name": "laudenilson",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "generated_name": "eneildes",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|intermediario",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas pertence a brasileiro/intermediario."
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "generated_name": "lourice",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "generated_name": "rivonara",
+            "exact_match_in_training": false,
+            "training_category": null,
+            "same_condition_as_training": false,
+            "qualitative_rating": "uncertain",
+            "review_note": "Forma possivel, mas nao encontrada no treino nem validada externamente."
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "generated_name": "denia",
+            "exact_match_in_training": true,
+            "training_category": "brasileiro|popular",
+            "same_condition_as_training": false,
+            "qualitative_rating": "condition_mismatch",
+            "review_note": "Correspondencia exata no treino, mas a categoria registrada e brasileiro/popular."
+        }
+    ],
+    "assessment_limitations": [
+        "A avaliacao visual da naturalidade e subjetiva.",
+        "A correspondencia com o treino identifica repeticao exata, nao prova memorizacao indevida.",
+        "Um nome ausente no treino nao e automaticamente um nome real.",
+        "As categorias registradas no dataset sao usadas como referencia da condicao.",
+        "Nao houve consulta ao conjunto de teste."
+    ]
+}

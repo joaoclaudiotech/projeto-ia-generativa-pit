@@ -1,0 +1,255 @@
+{
+    "evaluation_date": "2026-11-30",
+    "checkpoint": "models/experiments_v2/transformer_lr_1e-3_v2.pt",
+    "checkpoint_sha256": "b08406b01f6bf3c5dbbae6d28c4e770db092a08111cc9f987212c12a3c80a853",
+    "checkpoint_epoch": 11,
+    "checkpoint_seed": 42,
+    "validation_macro_loss": 2.0524691200397447,
+    "generation_parameters": {
+        "samples_per_condition": 5,
+        "temperature": 0.8,
+        "top_k": 8,
+        "max_new_tokens": 20,
+        "min_chars": 2,
+        "base_seed": 42
+    },
+    "training_reference": {
+        "file": "data/curated/names_train.parquet",
+        "unique_names_loaded": 103713,
+        "exact_match_count": 10,
+        "test_dataset_loaded": false
+    },
+    "summary": {
+        "total_generated": 25,
+        "exact_matches_in_training": 10,
+        "duplicates_in_generated_samples": 0
+    },
+    "samples": [
+        {
+            "condition": "biblico|masculino",
+            "sample_number": 1,
+            "seed": 42,
+            "generated_name": "ahiman",
+            "normalized_name": "ahiman",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|masculino",
+            "sample_number": 2,
+            "seed": 42,
+            "generated_name": "mahana",
+            "normalized_name": "mahana",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|masculino",
+            "sample_number": 3,
+            "seed": 42,
+            "generated_name": "abah",
+            "normalized_name": "abah",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|masculino",
+            "sample_number": 4,
+            "seed": 42,
+            "generated_name": "jaram",
+            "normalized_name": "jaram",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|masculino",
+            "sample_number": 5,
+            "seed": 42,
+            "generated_name": "hiaherier",
+            "normalized_name": "hiaherier",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|feminino",
+            "sample_number": 1,
+            "seed": 43,
+            "generated_name": "hatrah",
+            "normalized_name": "hatrah",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|feminino",
+            "sample_number": 2,
+            "seed": 43,
+            "generated_name": "berah",
+            "normalized_name": "berah",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|feminino",
+            "sample_number": 3,
+            "seed": 43,
+            "generated_name": "zaah",
+            "normalized_name": "zaah",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|feminino",
+            "sample_number": 4,
+            "seed": 43,
+            "generated_name": "zeluh",
+            "normalized_name": "zeluh",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "biblico|feminino",
+            "sample_number": 5,
+            "seed": 43,
+            "generated_name": "rezel",
+            "normalized_name": "rezel",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|popular",
+            "sample_number": 1,
+            "seed": 44,
+            "generated_name": "joene",
+            "normalized_name": "joene",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|popular",
+            "sample_number": 2,
+            "seed": 44,
+            "generated_name": "loriceley",
+            "normalized_name": "loriceley",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|popular",
+            "sample_number": 3,
+            "seed": 44,
+            "generated_name": "marian",
+            "normalized_name": "marian",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|popular",
+            "sample_number": 4,
+            "seed": 44,
+            "generated_name": "denilla",
+            "normalized_name": "denilla",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|popular",
+            "sample_number": 5,
+            "seed": 44,
+            "generated_name": "livane",
+            "normalized_name": "livane",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "sample_number": 1,
+            "seed": 45,
+            "generated_name": "jonarda",
+            "normalized_name": "jonarda",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "sample_number": 2,
+            "seed": 45,
+            "generated_name": "jamison",
+            "normalized_name": "jamison",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "sample_number": 3,
+            "seed": 45,
+            "generated_name": "martana",
+            "normalized_name": "martana",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "sample_number": 4,
+            "seed": 45,
+            "generated_name": "laisa",
+            "normalized_name": "laisa",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|intermediario",
+            "sample_number": 5,
+            "seed": 45,
+            "generated_name": "romari",
+            "normalized_name": "romari",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "sample_number": 1,
+            "seed": 46,
+            "generated_name": "laudenilson",
+            "normalized_name": "laudenilson",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "sample_number": 2,
+            "seed": 46,
+            "generated_name": "eneildes",
+            "normalized_name": "eneildes",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "sample_number": 3,
+            "seed": 46,
+            "generated_name": "lourice",
+            "normalized_name": "lourice",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "sample_number": 4,
+            "seed": 46,
+            "generated_name": "rivonara",
+            "normalized_name": "rivonara",
+            "exact_match_in_training": false,
+            "duplicate_in_generated_samples": false
+        },
+        {
+            "condition": "brasileiro|menos_comum",
+            "sample_number": 5,
+            "seed": 46,
+            "generated_name": "denia",
+            "normalized_name": "denia",
+            "exact_match_in_training": true,
+            "duplicate_in_generated_samples": false
+        }
+    ],
+    "interpretation_note": "An exact match in training indicates possible reproduction of a training example. It does not by itself establish that a generated name is invalid. Names not found in training are not automatically verified as real names."
+}

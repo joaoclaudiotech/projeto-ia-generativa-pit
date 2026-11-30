@@ -1,0 +1,47 @@
+{
+    "experiment_name": "MiniGPT - Learning Rates Controlados v2",
+    "tracking_uri": "sqlite:///mlflow.db",
+    "historical_import": true,
+    "training_reexecuted": false,
+    "protocol_version": "v2",
+    "same_initial_weights": true,
+    "same_train_batch_order": true,
+    "test_dataset_loaded": false,
+    "test_metrics_computed": false,
+    "single_seed_only": true,
+    "limitations": [
+        "The experiments used only one random seed.",
+        "The learning rate 1e-4 reached its best validation loss at epoch 12.",
+        "The experiments reached the configured maximum of 12 epochs.",
+        "The results are controlled for initialization and batch order, but do not measure variability across random seeds."
+    ],
+    "runs": [
+        {
+            "experiment": "lr_1e-3_v2",
+            "status": "imported",
+            "run_id": "89f76e8843de48d3aabea2e0bbbbe427",
+            "learning_rate": 0.001,
+            "best_validation_macro_loss": 2.0524691200397447,
+            "best_epoch": 11,
+            "checkpoint": "models/experiments_v2/transformer_lr_1e-3_v2.pt"
+        },
+        {
+            "experiment": "lr_1e-2_v2",
+            "status": "imported",
+            "run_id": "0af2e0b76b4a40bda56c5c35a0b08e3b",
+            "learning_rate": 0.01,
+            "best_validation_macro_loss": 2.1031154721310052,
+            "best_epoch": 10,
+            "checkpoint": "models/experiments_v2/transformer_lr_1e-2_v2.pt"
+        },
+        {
+            "experiment": "lr_1e-4_v2",
+            "status": "imported",
+            "run_id": "a07bbf5ce849437086a9cdd4977750c2",
+            "learning_rate": 0.0001,
+            "best_validation_macro_loss": 2.135855791752804,
+            "best_epoch": 12,
+            "checkpoint": "models/experiments_v2/transformer_lr_1e-4_v2.pt"
+        }
+    ]
+}

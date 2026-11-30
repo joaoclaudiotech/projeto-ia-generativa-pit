@@ -1,0 +1,210 @@
+{
+    "protocol_version": "v2_matched_initialization_and_batch_order",
+    "experiment": "lr_1e-4_v2",
+    "learning_rate": 0.0001,
+    "seed": 42,
+    "data_order_seed": 42,
+    "batch_size": 128,
+    "weight_decay": 0.01,
+    "gradient_clipping": 1.0,
+    "optimizer": "AdamW",
+    "device": "cpu",
+    "epochs_configured": 12,
+    "epochs_completed": 12,
+    "patience": 4,
+    "best_epoch": 12,
+    "best_epoch_was_last_epoch": true,
+    "stopped_early": false,
+    "best_validation_macro_loss": 2.135855791752804,
+    "total_duration_seconds": 422.17,
+    "initial_weights_sha256": "21fffd874e7c2c0d3494d16598573159c38b9c96d5ff41e8ee99198bd1457717",
+    "checkpoint_path": "models/experiments_v2/transformer_lr_1e-4_v2.pt",
+    "architecture": {
+        "d_model": 32,
+        "n_heads": 4,
+        "n_layers": 2,
+        "context_length": 32,
+        "dropout": 0.1,
+        "parameters": 28836
+    },
+    "data_protocol": {
+        "train_file": "data/curated/names_train.parquet",
+        "validation_file": "data/curated/names_validation.parquet",
+        "train_samples": 104044,
+        "validation_samples": 13108,
+        "independent_train_loader": true,
+        "same_batch_order_across_runs": true,
+        "test_dataset_loaded": false,
+        "test_metrics_computed": false
+    },
+    "history": [
+        {
+            "epoch": 1,
+            "train_balanced_loss": 2.8926877980596863,
+            "validation_macro_loss": 2.5670500328129324,
+            "validation_token_loss": 2.532073320806304,
+            "validation_by_condition": {
+                "biblico|masculino": 2.638137185361964,
+                "biblico|feminino": 2.5932589213053387,
+                "brasileiro|popular": 2.5139750605044155,
+                "brasileiro|intermediario": 2.5420536544761805,
+                "brasileiro|menos_comum": 2.5478253424167634
+            },
+            "epoch_duration_seconds": 35.79
+        },
+        {
+            "epoch": 2,
+            "train_balanced_loss": 2.4923890397089545,
+            "validation_macro_loss": 2.3825288895921526,
+            "validation_token_loss": 2.3609353094406424,
+            "validation_by_condition": {
+                "biblico|masculino": 2.430854120198086,
+                "biblico|feminino": 2.376390584309896,
+                "brasileiro|popular": 2.3406241807220227,
+                "brasileiro|intermediario": 2.3766635050999247,
+                "brasileiro|menos_comum": 2.3881120576308326
+            },
+            "epoch_duration_seconds": 35.52
+        },
+        {
+            "epoch": 3,
+            "train_balanced_loss": 2.3672485625444595,
+            "validation_macro_loss": 2.305325840247606,
+            "validation_token_loss": 2.2819526433786073,
+            "validation_by_condition": {
+                "biblico|masculino": 2.343432544956546,
+                "biblico|feminino": 2.301922607421875,
+                "brasileiro|popular": 2.2612926745540882,
+                "brasileiro|intermediario": 2.301916729143526,
+                "brasileiro|menos_comum": 2.3180646451619955
+            },
+            "epoch_duration_seconds": 34.96
+        },
+        {
+            "epoch": 4,
+            "train_balanced_loss": 2.309085844210296,
+            "validation_macro_loss": 2.264891280179825,
+            "validation_token_loss": 2.2276166672421525,
+            "validation_by_condition": {
+                "biblico|masculino": 2.3028876852001665,
+                "biblico|feminino": 2.2923383076985675,
+                "brasileiro|popular": 2.206615708629537,
+                "brasileiro|intermediario": 2.253015336392286,
+                "brasileiro|menos_comum": 2.2695993629785685
+            },
+            "epoch_duration_seconds": 34.93
+        },
+        {
+            "epoch": 5,
+            "train_balanced_loss": 2.2660837234416262,
+            "validation_macro_loss": 2.225995380983978,
+            "validation_token_loss": 2.1946518044407837,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2621629703679735,
+                "biblico|feminino": 2.237554931640625,
+                "brasileiro|popular": 2.170204871655717,
+                "brasileiro|intermediario": 2.2203085106747547,
+                "brasileiro|menos_comum": 2.2397456205808197
+            },
+            "epoch_duration_seconds": 35.16
+        },
+        {
+            "epoch": 6,
+            "train_balanced_loss": 2.2420458238038963,
+            "validation_macro_loss": 2.2012314746650867,
+            "validation_token_loss": 2.1622178952873643,
+            "validation_by_condition": {
+                "biblico|masculino": 2.243989391439765,
+                "biblico|feminino": 2.2080530802408855,
+                "brasileiro|popular": 2.1437377894585614,
+                "brasileiro|intermediario": 2.196152617765655,
+                "brasileiro|menos_comum": 2.214224494420565
+            },
+            "epoch_duration_seconds": 35.19
+        },
+        {
+            "epoch": 7,
+            "train_balanced_loss": 2.226713586892092,
+            "validation_macro_loss": 2.187146036166899,
+            "validation_token_loss": 2.147169511307556,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2299265212561252,
+                "biblico|feminino": 2.2087855021158855,
+                "brasileiro|popular": 2.1224770362771515,
+                "brasileiro|intermediario": 2.1773684473363746,
+                "brasileiro|menos_comum": 2.197172673848959
+            },
+            "epoch_duration_seconds": 35.09
+        },
+        {
+            "epoch": 8,
+            "train_balanced_loss": 2.210894519122963,
+            "validation_macro_loss": 2.177148300553571,
+            "validation_token_loss": 2.1250450613607237,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2309233987119774,
+                "biblico|feminino": 2.2100262959798176,
+                "brasileiro|popular": 2.1040223347392057,
+                "brasileiro|intermediario": 2.1607281143157384,
+                "brasileiro|menos_comum": 2.1800413590211134
+            },
+            "epoch_duration_seconds": 35.18
+        },
+        {
+            "epoch": 9,
+            "train_balanced_loss": 2.198972727732603,
+            "validation_macro_loss": 2.1654148551586236,
+            "validation_token_loss": 2.1148888577708793,
+            "validation_by_condition": {
+                "biblico|masculino": 2.205441943287144,
+                "biblico|feminino": 2.2027557373046873,
+                "brasileiro|popular": 2.09483839008269,
+                "brasileiro|intermediario": 2.152063312318926,
+                "brasileiro|menos_comum": 2.1719748927996707
+            },
+            "epoch_duration_seconds": 34.81
+        },
+        {
+            "epoch": 10,
+            "train_balanced_loss": 2.192290681405104,
+            "validation_macro_loss": 2.147624603427039,
+            "validation_token_loss": 2.1008704126113473,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1895838178826508,
+                "biblico|feminino": 2.1683619181315104,
+                "brasileiro|popular": 2.0805202648232166,
+                "brasileiro|intermediario": 2.1392019287827924,
+                "brasileiro|menos_comum": 2.160455087515024
+            },
+            "epoch_duration_seconds": 35.27
+        },
+        {
+            "epoch": 11,
+            "train_balanced_loss": 2.1844702780368186,
+            "validation_macro_loss": 2.139510284731937,
+            "validation_token_loss": 2.0939456315698215,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1779730983034393,
+                "biblico|feminino": 2.1619585673014323,
+                "brasileiro|popular": 2.073059741946673,
+                "brasileiro|intermediario": 2.132443905416484,
+                "brasileiro|menos_comum": 2.1521161106916575
+            },
+            "epoch_duration_seconds": 34.86
+        },
+        {
+            "epoch": 12,
+            "train_balanced_loss": 2.1766777842163347,
+            "validation_macro_loss": 2.135855791752804,
+            "validation_token_loss": 2.0869021461123514,
+            "validation_by_condition": {
+                "biblico|masculino": 2.1765960151627217,
+                "biblico|feminino": 2.163618469238281,
+                "brasileiro|popular": 2.065793492203338,
+                "brasileiro|intermediario": 2.126003552972933,
+                "brasileiro|menos_comum": 2.1472674291867477
+            },
+            "epoch_duration_seconds": 35.32
+        }
+    ]
+}

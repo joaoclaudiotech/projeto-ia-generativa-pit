@@ -1,0 +1,44 @@
+{
+    "experiment_name": "MiniGPT - LR historicos preliminares",
+    "tracking_uri": "sqlite:///mlflow.db",
+    "historical_import": true,
+    "training_reexecuted": false,
+    "comparison_is_fully_controlled": false,
+    "limitations": [
+        "O mesmo DataLoader de treino foi reutilizado entre as taxas.",
+        "O gerador de embaralhamento nao foi reiniciado independentemente.",
+        "Os tres experimentos terminaram na sexta epoca.",
+        "A loss de validacao ainda melhorava na ultima epoca.",
+        "A comparacao das taxas de aprendizado e preliminar.",
+        "Os tres experimentos nao utilizaram o conjunto de teste."
+    ],
+    "runs": [
+        {
+            "experiment": "lr_1e-3",
+            "status": "imported",
+            "run_id": "60a2e2dd74f74930b933a3b1fad1b5e2",
+            "learning_rate": 0.001,
+            "best_validation_macro_loss": 2.093671004005598,
+            "best_epoch": 6,
+            "checkpoint": "models/experiments/transformer_lr_1e-3.pt"
+        },
+        {
+            "experiment": "lr_1e-2",
+            "status": "imported",
+            "run_id": "23dbbe377f29439797b4832c5e9907fc",
+            "learning_rate": 0.01,
+            "best_validation_macro_loss": 2.1719931101262624,
+            "best_epoch": 6,
+            "checkpoint": "models/experiments/transformer_lr_1e-2.pt"
+        },
+        {
+            "experiment": "lr_1e-4",
+            "status": "imported",
+            "run_id": "fa517308cd0d4b8abd2aa40d47a9fc62",
+            "learning_rate": 0.0001,
+            "best_validation_macro_loss": 2.20375855233891,
+            "best_epoch": 6,
+            "checkpoint": "models/experiments/transformer_lr_1e-4.pt"
+        }
+    ]
+}

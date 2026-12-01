@@ -1,0 +1,70 @@
+{
+    "title": "Avaliacao final unica no conjunto de teste",
+    "evaluated_at_utc": "2026-12-01T02:46:09.263611+00:00",
+    "decision_record": "reports/model_selection_decision.md",
+    "decision_record_sha256": "daa6d3bef08e1e7015114c0218eadd279b41f78836b0d46eac91ad519f80c09b",
+    "checkpoint": {
+        "path": "models/experiments_v2/transformer_lr_1e-3_v2.pt",
+        "sha256": "b08406b01f6bf3c5dbbae6d28c4e770db092a08111cc9f987212c12a3c80a853",
+        "experiment": "lr_1e-3_v2",
+        "protocol_version": "v2_matched_initialization_and_batch_order",
+        "epoch": 11,
+        "learning_rate": 0.001,
+        "seed": 42,
+        "model_config": {
+            "d_model": 32,
+            "n_heads": 4,
+            "n_layers": 2,
+            "context_length": 32,
+            "dropout": 0.1
+        },
+        "vocab_size": 36,
+        "parameters": 28836,
+        "best_validation_macro_loss": 2.0524691200397447
+    },
+    "test_split": {
+        "file": "data/curated/names_test.parquet",
+        "sha256": "bdaff97d3760e8919341fd6311c41807de675285efa68e962bd24ec557e9779c",
+        "rows": 13102,
+        "unique_name_keys": 13065,
+        "examples_by_condition": {
+            "biblico|feminino": 16,
+            "biblico|masculino": 162,
+            "brasileiro|intermediario": 4375,
+            "brasileiro|menos_comum": 4192,
+            "brasileiro|popular": 4357
+        },
+        "name_overlap_with_train": 0,
+        "name_overlap_with_validation": 0
+    },
+    "metrics": {
+        "test_token_loss": 1.990444607975551,
+        "test_macro_loss": 2.0506999928701446,
+        "test_condition_losses": {
+            "biblico|masculino": 2.155909031997492,
+            "biblico|feminino": 2.02519154548645,
+            "brasileiro|popular": 1.96904770748479,
+            "brasileiro|intermediario": 2.036086642020089,
+            "brasileiro|menos_comum": 2.067265037361902
+        },
+        "examples_evaluated": 13102,
+        "target_tokens_evaluated": 105594,
+        "evaluation_seconds": 0.558
+    },
+    "procedure": {
+        "script": "src/evaluation/final_test_evaluation.py",
+        "metric_function": "src/training/train_transformer.py::evaluate",
+        "dataset_class": "src/data/dataset.py::NamesDataset",
+        "batch_size": 128,
+        "shuffle": false,
+        "device": "cpu",
+        "model_mode": "eval (dropout desligado), torch.no_grad",
+        "token_loss": "entropia cruzada media por token alvo, sem PAD",
+        "macro_loss": "media simples das 5 losses por condicao; loss por condicao = media das losses por nome (media por token de cada nome)",
+        "condition_token_not_predicted": true,
+        "samples_generated": false,
+        "training_executed": false,
+        "other_checkpoints_evaluated_on_test": false,
+        "single_run": true
+    }
+}

@@ -30,7 +30,7 @@ from src.data.tokenizer import (
 from src.models.transformer import ConditionalTransformer
 
 
-DEFAULT_MODEL_PATH = ROOT_DIR / "models" / "transformer_best.pt"
+DEFAULT_MODEL_PATH = ROOT_DIR / "models" / "experiments_v2" / "transformer_lr_1e-3_v2.pt"
 DEFAULT_TOKENIZER_PATH = ROOT_DIR / "data" / "processed" / "tokenizer.json"
 
 
@@ -97,7 +97,7 @@ class NameGenerator:
     """
     Gerador independente de nomes condicionados baseado no Transformer treinado.
 
-    Carrega o checkpoint existente (models/transformer_best.pt) e o tokenizer
+    Carrega o checkpoint principal do experimento controlado v2 e o tokenizer
     (data/processed/tokenizer.json) sem acionar o pipeline de treinamento.
     """
 

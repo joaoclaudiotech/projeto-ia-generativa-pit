@@ -24,7 +24,7 @@ async def test_api_health_endpoint(api_client: httpx.AsyncClient):
     data = response.json()
     assert data["status"] == "healthy"
     assert data["model_loaded"] is True
-    assert data["checkpoint_epoch"] == 12
+    assert data["checkpoint_epoch"] == 11
     assert data["device"] == "cpu"
     assert data["vocab_size"] == 36
     assert len(data["supported_conditions"]) == 5

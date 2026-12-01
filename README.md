@@ -243,7 +243,70 @@ Para reproduzir os dados, baixe os dois arquivos brutos pelas URLs de `data/mani
 
 ### 7.3 Docker
 
-Ainda não há Dockerfile.
+O `Dockerfile` empacota **somente a API de inferência** com o checkpoint oficial v2. A imagem não treina modelos e não contém datasets, relatórios, avaliação cega, MLflow nem `.env`. Testado com Docker 29.9.3 (Docker Desktop, Windows): build, execução, `/`, `/health`, `/generate` nas 5 condições, `/docs` e a interface web.
+
+Como a imagem foi montada:
+- **Base:** `python:3.13-slim`, a mesma versão de Python do projeto, sem ferramentas de compilação.
+- **Dependências:** `requirements-api.txt`, um subconjunto de `requirements.txt` com as mesmas versões fixadas.
+  - O `torch==2.15.0` vem do índice CPU do PyTorch, sem bibliotecas CUDA.
+  - Ficam de fora dvc, mlflow, matplotlib, pytest, pyarrow e httpx.
+- **Conteúdo:** `.dockerignore` em modo lista de permissão. Entram apenas:
+  - `src/api/`, `src/models/` e `src/data/tokenizer.py`;
+  - `data/processed/tokenizer.json`;
+  - `models/experiments_v2/transformer_lr_1e-3_v2.pt`.
+- **Execução:** usuário sem privilégios (`appuser`), porta 8000 e `HEALTHCHECK` em `/health`.
+- **Tamanho:** cerca de 1,6 GB em disco (cerca de 350 MB compactada), a maior parte do PyTorch.
+
+Pré-requisito: Docker instalado e em execução (no Windows, o Docker Desktop).
+
+Construir a imagem, na raiz do projeto:
+
+```powershell
+docker build -t ia-generativa-pit:1.0 .
+```
+
+Iniciar o contêiner:
+
+```powershell
+docker run -d --name ia-generativa-pit -p 8000:8000 ia-generativa-pit:1.0
+```
+
+Depois que o contêiner subir:
+- interface web: http://localhost:8000/
+- Swagger: http://localhost:8000/docs
+- saúde: http://localhost:8000/health, que retorna `status: healthy`, `model_loaded: true` e `checkpoint_epoch: 11`.
+
+Gerar nomes:
+
+```powershell
+Invoke-RestMethod -Method Post -Uri http://localhost:8000/generate -ContentType "application/json" -Body '{"condition": "biblico|feminino", "num_names": 5, "temperature": 0.8, "top_k": 8, "seed": 42}'
+```
+
+Ver os logs:
+
+```powershell
+docker logs ia-generativa-pit
+```
+
+Parar o contêiner:
+
+```powershell
+docker stop ia-generativa-pit
+```
+
+Remover o contêiner:
+
+```powershell
+docker rm ia-generativa-pit
+```
+
+Para reconstruir depois de mudar código ou checkpoint, pare e remova o contêiner, rode de novo o `docker build` e o `docker run` acima.
+
+Limitações:
+- o modelo vem embutido na imagem; trocar o checkpoint exige reconstruí-la;
+- a imagem não roda testes, treino, avaliação nem MLflow;
+- a porta 8000 do host precisa estar livre;
+- a imagem não foi publicada em nenhum registry.
 
 ## 8. Instalação e execução
 
@@ -361,6 +424,7 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 │   └── api/              # FastAPI e interface (static/index.html)
 ├── tests/                # pytest
 ├── anotacoes/            # Anotações semanais de estudo
+├── Dockerfile            # Imagem da API de inferência (com .dockerignore e requirements-api.txt)
 ├── minigpt.py            # Código-base da aula (professor)
 ├── cronograma.md
 └── rubrica.md
@@ -382,7 +446,7 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 **Técnicas**
 - Os runs do MLflow foram importados depois do treino e ficam só na máquina local.
 - O DVC não tem remote nem `dvc.yaml`/`dvc.lock`.
-- Ainda não há Docker.
+- O Docker cobre só a API de inferência. Treino, avaliação e MLflow rodam no ambiente virtual local.
 - O caminho do checkpoint está fixo no código; não há variável de ambiente.
 - O `/health` informa a época, mas não o arquivo do checkpoint.
 - A `seed` da API altera o gerador aleatório global do PyTorch.

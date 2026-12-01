@@ -1,0 +1,23 @@
+# Lista de permissão: tudo fica fora do contexto de build, exceto o
+# estritamente necessário para servir a API de inferência.
+# Isso exclui .git, .venv, caches, mlruns, mlflow.db, dados RAW/PROCESSED/
+# CURATED, relatórios, avaliação cega, .env, credenciais e experimentos.
+*
+
+# Dependências da imagem
+!requirements-api.txt
+
+# Código da API, do modelo e do tokenizer
+!src/api/
+!src/models/
+!src/data/tokenizer.py
+
+# Vocabulário (arquivo pequeno versionado no Git)
+!data/processed/tokenizer.json
+
+# Checkpoint oficial v2 (único checkpoint incluído)
+!models/experiments_v2/transformer_lr_1e-3_v2.pt
+
+# Mesmo dentro das pastas permitidas, nunca enviar caches
+**/__pycache__
+**/*.pyc

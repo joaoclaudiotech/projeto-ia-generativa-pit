@@ -1,0 +1,199 @@
+{
+    "experiment": "no_condition_ablation",
+    "ablation": true,
+    "architecture": {
+        "d_model": 32,
+        "n_heads": 4,
+        "n_layers": 2,
+        "context_length": 32,
+        "dropout": 0.1,
+        "parameters": 28836
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "seed": 42,
+    "batch_size": 128,
+    "epochs_configured": 12,
+    "epochs_completed": 12,
+    "best_epoch": 11,
+    "best_validation_macro_loss": 2.1054959669590336,
+    "duration_seconds": 438.62,
+    "initial_weights_sha256": "7c76e7700d6f98547342eb7b983b3166c476351520c4a6ae53d96bb9a256c66e",
+    "checkpoint": "models/experiments_comparison/no_condition_ablation.pt",
+    "data_protocol": {
+        "train_samples": 104044,
+        "validation_samples": 13108,
+        "test_dataset_loaded": false,
+        "test_metrics_computed": false
+    },
+    "history": [
+        {
+            "epoch": 1,
+            "train_balanced_loss": 2.447351439308714,
+            "validation_macro_loss": 2.2626102558979815,
+            "validation_token_loss": 2.213130587550717,
+            "validation_by_condition": {
+                "biblico|masculino": 2.3925838131876387,
+                "biblico|feminino": 2.234375,
+                "brasileiro|popular": 2.191530970504757,
+                "brasileiro|intermediario": 2.2401632076209017,
+                "brasileiro|menos_comum": 2.25439828817661
+            },
+            "duration_seconds": 36.84
+        },
+        {
+            "epoch": 2,
+            "train_balanced_loss": 2.294882961189562,
+            "validation_macro_loss": 2.203477476289339,
+            "validation_token_loss": 2.17233640338835,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2847302679479475,
+                "biblico|feminino": 2.1552342732747394,
+                "brasileiro|popular": 2.14960231214988,
+                "brasileiro|intermediario": 2.202904236378755,
+                "brasileiro|menos_comum": 2.224916291695375
+            },
+            "duration_seconds": 36.96
+        },
+        {
+            "epoch": 3,
+            "train_balanced_loss": 2.262147249315149,
+            "validation_macro_loss": 2.192211497541851,
+            "validation_token_loss": 2.1330034963555033,
+            "validation_by_condition": {
+                "biblico|masculino": 2.296511317145895,
+                "biblico|feminino": 2.2030962626139323,
+                "brasileiro|popular": 2.10803743743721,
+                "brasileiro|intermediario": 2.166195642092607,
+                "brasileiro|menos_comum": 2.187216828419612
+            },
+            "duration_seconds": 36.3
+        },
+        {
+            "epoch": 4,
+            "train_balanced_loss": 2.242098414271418,
+            "validation_macro_loss": 2.165583995678266,
+            "validation_token_loss": 2.1092802095771255,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2958197057599854,
+                "biblico|feminino": 2.1309762318929035,
+                "brasileiro|popular": 2.0879763086993366,
+                "brasileiro|intermediario": 2.1467744163563274,
+                "brasileiro|menos_comum": 2.166373315682778
+            },
+            "duration_seconds": 36.37
+        },
+        {
+            "epoch": 5,
+            "train_balanced_loss": 2.2216351007967003,
+            "validation_macro_loss": 2.1475885661253002,
+            "validation_token_loss": 2.10519944056734,
+            "validation_by_condition": {
+                "biblico|masculino": 2.259377022466716,
+                "biblico|feminino": 2.0939458211263022,
+                "brasileiro|popular": 2.0779943262156824,
+                "brasileiro|intermediario": 2.1428331267598906,
+                "brasileiro|menos_comum": 2.1637925340579107
+            },
+            "duration_seconds": 36.54
+        },
+        {
+            "epoch": 6,
+            "train_balanced_loss": 2.2097126935566043,
+            "validation_macro_loss": 2.150980596027367,
+            "validation_token_loss": 2.0830785949492383,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2783446001583303,
+                "biblico|feminino": 2.1483304341634115,
+                "brasileiro|popular": 2.0604167523152643,
+                "brasileiro|intermediario": 2.122799759999319,
+                "brasileiro|menos_comum": 2.14501143350051
+            },
+            "duration_seconds": 36.22
+        },
+        {
+            "epoch": 7,
+            "train_balanced_loss": 2.2045794657543363,
+            "validation_macro_loss": 2.1362597316888254,
+            "validation_token_loss": 2.0838597091995323,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2468257204315365,
+                "biblico|feminino": 2.1035728454589844,
+                "brasileiro|popular": 2.0599638362135972,
+                "brasileiro|intermediario": 2.1244536683331092,
+                "brasileiro|menos_comum": 2.1464825880069
+            },
+            "duration_seconds": 36.4
+        },
+        {
+            "epoch": 8,
+            "train_balanced_loss": 2.1950242622909393,
+            "validation_macro_loss": 2.123937035636759,
+            "validation_token_loss": 2.0563437682391914,
+            "validation_by_condition": {
+                "biblico|masculino": 2.276171712480353,
+                "biblico|feminino": 2.080731964111328,
+                "brasileiro|popular": 2.0392901953922515,
+                "brasileiro|intermediario": 2.1018142821104893,
+                "brasileiro|menos_comum": 2.121677024089373
+            },
+            "duration_seconds": 36.69
+        },
+        {
+            "epoch": 9,
+            "train_balanced_loss": 2.1890201571170014,
+            "validation_macro_loss": 2.1240981825883374,
+            "validation_token_loss": 2.054239815453728,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2519582714554827,
+                "biblico|feminino": 2.1142303466796877,
+                "brasileiro|popular": 2.0353203197169476,
+                "brasileiro|intermediario": 2.098014456723269,
+                "brasileiro|menos_comum": 2.1209675183663
+            },
+            "duration_seconds": 36.98
+        },
+        {
+            "epoch": 10,
+            "train_balanced_loss": 2.1802034432314876,
+            "validation_macro_loss": 2.1147273606398342,
+            "validation_token_loss": 2.047568243001534,
+            "validation_by_condition": {
+                "biblico|masculino": 2.244425124670627,
+                "biblico|feminino": 2.098629633585612,
+                "brasileiro|popular": 2.0247131428390586,
+                "brasileiro|intermediario": 2.0902080574752464,
+                "brasileiro|menos_comum": 2.1156608446286276
+            },
+            "duration_seconds": 36.56
+        },
+        {
+            "epoch": 11,
+            "train_balanced_loss": 2.173689075959219,
+            "validation_macro_loss": 2.1054959669590336,
+            "validation_token_loss": 2.039282114597999,
+            "validation_by_condition": {
+                "biblico|masculino": 2.2385810084596893,
+                "biblico|feminino": 2.082497787475586,
+                "brasileiro|popular": 2.017024545469914,
+                "brasileiro|intermediario": 2.0830207740070326,
+                "brasileiro|menos_comum": 2.1063557193829463
+            },
+            "duration_seconds": 36.39
+        },
+        {
+            "epoch": 12,
+            "train_balanced_loss": 2.1656019332146665,
+            "validation_macro_loss": 2.1067521770537,
+            "validation_token_loss": 2.024613326824773,
+            "validation_by_condition": {
+                "biblico|masculino": 2.263328055658284,
+                "biblico|feminino": 2.0964230855305988,
+                "brasileiro|popular": 2.006341099218031,
+                "brasileiro|intermediario": 2.0720774931472596,
+                "brasileiro|menos_comum": 2.095591151714325
+            },
+            "duration_seconds": 36.3
+        }
+    ]
+}

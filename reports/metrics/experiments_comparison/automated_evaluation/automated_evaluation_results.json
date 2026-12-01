@@ -1,0 +1,928 @@
+{
+  "evaluation_type": "automatizada",
+  "disclaimer": "Avaliacao heuristica automatizada; NAO e avaliacao humana e nao a substitui.",
+  "rules_version": "heuristica-v1",
+  "generated_at_utc": "2026-12-01 00:35:28",
+  "inputs": {
+    "names_file": "reports/metrics/experiments_comparison/blind_evaluation/avaliacao_cega_100_nomes_EXCEL.csv",
+    "names_sha256": "70ce23d1a638f4357de52266dafb0d0582bbf63ee04562942db8632cdfc3c414",
+    "key_file": "reports/metrics/experiments_comparison/blind_evaluation/CHAVE_PRIVADA_modelos.json",
+    "key_sha256": "8cec71557727ba265ddb69352c7c94d7616308cdcfaeb8792ad4f0e7692862bb",
+    "scores_csv_sha256": "5f352807959ac2b065fefb9e6d0ff2704e6217470551cd00b36b8e0ddccec40d"
+  },
+  "counts": {
+    "names_evaluated": 100,
+    "unique_ids": 100
+  },
+  "validation": {
+    "errors": [],
+    "warnings": []
+  },
+  "scale": {
+    "min": 1,
+    "max": 5
+  },
+  "discrimination": {
+    "naturalidade_1a5": {
+      "modal_score": 5,
+      "modal_share": 0.98,
+      "distinct_scores_used": 2,
+      "limited_discrimination": true
+    },
+    "adequacao_categoria_1a5": {
+      "modal_score": 5,
+      "modal_share": 0.59,
+      "distinct_scores_used": 3,
+      "limited_discrimination": false
+    },
+    "grafia_1a5": {
+      "modal_score": 5,
+      "modal_share": 0.97,
+      "distinct_scores_used": 2,
+      "limited_discrimination": true
+    }
+  },
+  "statistics": {
+    "models": [
+      "transformer_atual",
+      "transformer_maior"
+    ],
+    "conditions": [
+      "biblico|feminino",
+      "biblico|masculino",
+      "brasileiro|intermediario",
+      "brasileiro|menos_comum",
+      "brasileiro|popular"
+    ],
+    "by_model": {
+      "transformer_atual": {
+        "n_names": 50,
+        "criteria": {
+          "naturalidade_1a5": {
+            "n": 50,
+            "mean": 4.96,
+            "std": 0.1979486637221574,
+            "min": 4.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 2,
+              "5": 48
+            }
+          },
+          "adequacao_categoria_1a5": {
+            "n": 50,
+            "mean": 4.38,
+            "std": 0.8302937763840224,
+            "min": 3.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 11,
+              "4": 9,
+              "5": 30
+            }
+          },
+          "grafia_1a5": {
+            "n": 50,
+            "mean": 4.96,
+            "std": 0.1979486637221574,
+            "min": 4.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 2,
+              "5": 48
+            }
+          }
+        },
+        "overall": {
+          "n": 50,
+          "mean": 4.766666666666667,
+          "std": 0.28769157079987084,
+          "min": 4.0,
+          "max": 5.0
+        }
+      },
+      "transformer_maior": {
+        "n_names": 50,
+        "criteria": {
+          "naturalidade_1a5": {
+            "n": 50,
+            "mean": 5.0,
+            "std": 0.0,
+            "min": 5.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 0,
+              "5": 50
+            }
+          },
+          "adequacao_categoria_1a5": {
+            "n": 50,
+            "mean": 4.4,
+            "std": 0.7824607964359516,
+            "min": 3.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 9,
+              "4": 12,
+              "5": 29
+            }
+          },
+          "grafia_1a5": {
+            "n": 50,
+            "mean": 4.98,
+            "std": 0.1414213562373095,
+            "min": 4.0,
+            "max": 5.0,
+            "distribution": {
+              "1": 0,
+              "2": 0,
+              "3": 0,
+              "4": 1,
+              "5": 49
+            }
+          }
+        },
+        "overall": {
+          "n": 50,
+          "mean": 4.793333333333333,
+          "std": 0.2598621647550906,
+          "min": 4.333333333333333,
+          "max": 5.0
+        }
+      }
+    },
+    "by_model_condition": {
+      "transformer_atual": {
+        "biblico|feminino": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.0,
+              "std": 0.9428090415820634,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 4,
+                "4": 2,
+                "5": 4
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 4.8,
+              "std": 0.4216370213557839,
+              "min": 4.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 2,
+                "5": 8
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.6,
+            "std": 0.3442651863295483,
+            "min": 4.0,
+            "max": 5.0
+          }
+        },
+        "biblico|masculino": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 3.5,
+              "std": 0.7071067811865476,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 6,
+                "4": 3,
+                "5": 1
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.5,
+            "std": 0.23570226039551606,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        },
+        "brasileiro|intermediario": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 4.9,
+              "std": 0.31622776601683794,
+              "min": 4.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 9
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.966666666666667,
+            "std": 0.10540925533894588,
+            "min": 4.666666666666667,
+            "max": 5.0
+          }
+        },
+        "brasileiro|menos_comum": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 4.9,
+              "std": 0.31622776601683794,
+              "min": 4.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 9
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.6,
+              "std": 0.5163977794943222,
+              "min": 4.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 4,
+                "5": 6
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.833333333333334,
+            "std": 0.17568209223157646,
+            "min": 4.666666666666667,
+            "max": 5.0
+          }
+        },
+        "brasileiro|popular": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.8,
+              "std": 0.6324555320336759,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 0,
+                "5": 9
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.933333333333334,
+            "std": 0.21081851067789203,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        }
+      },
+      "transformer_maior": {
+        "biblico|feminino": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.0,
+              "std": 0.816496580927726,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 3,
+                "4": 4,
+                "5": 3
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 4.9,
+              "std": 0.31622776601683794,
+              "min": 4.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 1,
+                "5": 9
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.633333333333334,
+            "std": 0.2459549291242074,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        },
+        "biblico|masculino": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 3.8,
+              "std": 0.6324555320336759,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 3,
+                "4": 6,
+                "5": 1
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.6,
+            "std": 0.21081851067789215,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        },
+        "brasileiro|intermediario": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 5.0,
+            "std": 0.0,
+            "min": 5.0,
+            "max": 5.0
+          }
+        },
+        "brasileiro|menos_comum": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.7,
+              "std": 0.6749485577105528,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 1,
+                "4": 1,
+                "5": 8
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.9,
+            "std": 0.22498285257018436,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        },
+        "brasileiro|popular": {
+          "n_names": 10,
+          "criteria": {
+            "naturalidade_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            },
+            "adequacao_categoria_1a5": {
+              "n": 10,
+              "mean": 4.5,
+              "std": 0.8498365855987975,
+              "min": 3.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 2,
+                "4": 1,
+                "5": 7
+              }
+            },
+            "grafia_1a5": {
+              "n": 10,
+              "mean": 5.0,
+              "std": 0.0,
+              "min": 5.0,
+              "max": 5.0,
+              "distribution": {
+                "1": 0,
+                "2": 0,
+                "3": 0,
+                "4": 0,
+                "5": 10
+              }
+            }
+          },
+          "overall": {
+            "n": 10,
+            "mean": 4.833333333333334,
+            "std": 0.28327886186626594,
+            "min": 4.333333333333333,
+            "max": 5.0
+          }
+        }
+      }
+    },
+    "difference": {
+      "definition": "transformer_atual - transformer_maior",
+      "overall_by_criterion": {
+        "naturalidade_1a5": {
+          "difference": -0.040000000000000036,
+          "standard_error": 0.027994168488950602,
+          "approx_95ci": [
+            -0.09486857023834322,
+            0.014868570238343141
+          ]
+        },
+        "adequacao_categoria_1a5": {
+          "difference": -0.020000000000000462,
+          "standard_error": 0.16134637603994859,
+          "approx_95ci": [
+            -0.3362388970382997,
+            0.29623889703829875
+          ]
+        },
+        "grafia_1a5": {
+          "difference": -0.020000000000000462,
+          "standard_error": 0.034404555939406556,
+          "approx_95ci": [
+            -0.0874329296412373,
+            0.04743292964123638
+          ]
+        },
+        "geral": {
+          "difference": -0.026666666666666394,
+          "standard_error": 0.0548260493890448,
+          "approx_95ci": [
+            -0.1341257234691942,
+            0.08079239013586141
+          ]
+        }
+      },
+      "by_condition": {
+        "biblico|feminino": {
+          "naturalidade_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "adequacao_categoria_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.39440531887330776,
+            "approx_95ci": [
+              -0.7730344249916832,
+              0.7730344249916832
+            ]
+          },
+          "grafia_1a5": {
+            "difference": -0.10000000000000053,
+            "standard_error": 0.16666666666666666,
+            "approx_95ci": [
+              -0.4266666666666672,
+              0.22666666666666613
+            ]
+          },
+          "geral": {
+            "difference": -0.0333333333333341,
+            "standard_error": 0.13379549531991444,
+            "approx_95ci": [
+              -0.2955725041603664,
+              0.2289058374936982
+            ]
+          }
+        },
+        "biblico|masculino": {
+          "naturalidade_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "adequacao_categoria_1a5": {
+            "difference": -0.2999999999999998,
+            "standard_error": 0.30000000000000004,
+            "approx_95ci": [
+              -0.8879999999999999,
+              0.28800000000000026
+            ]
+          },
+          "grafia_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "geral": {
+            "difference": -0.09999999999999964,
+            "standard_error": 0.10000000000000009,
+            "approx_95ci": [
+              -0.2959999999999998,
+              0.09600000000000053
+            ]
+          }
+        },
+        "brasileiro|intermediario": {
+          "naturalidade_1a5": {
+            "difference": -0.09999999999999964,
+            "standard_error": 0.1,
+            "approx_95ci": [
+              -0.29599999999999965,
+              0.09600000000000036
+            ]
+          },
+          "adequacao_categoria_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "grafia_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "geral": {
+            "difference": -0.033333333333333215,
+            "standard_error": 0.033333333333333305,
+            "approx_95ci": [
+              -0.09866666666666649,
+              0.032000000000000056
+            ]
+          }
+        },
+        "brasileiro|menos_comum": {
+          "naturalidade_1a5": {
+            "difference": -0.09999999999999964,
+            "standard_error": 0.1,
+            "approx_95ci": [
+              -0.29599999999999965,
+              0.09600000000000036
+            ]
+          },
+          "adequacao_categoria_1a5": {
+            "difference": -0.10000000000000053,
+            "standard_error": 0.26874192494328497,
+            "approx_95ci": [
+              -0.626734172888839,
+              0.42673417288883797
+            ]
+          },
+          "grafia_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "geral": {
+            "difference": -0.06666666666666643,
+            "standard_error": 0.09026709338484398,
+            "approx_95ci": [
+              -0.24359016970096065,
+              0.11025683636762779
+            ]
+          }
+        },
+        "brasileiro|popular": {
+          "naturalidade_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "adequacao_categoria_1a5": {
+            "difference": 0.2999999999999998,
+            "standard_error": 0.334995854037363,
+            "approx_95ci": [
+              -0.35659187391323166,
+              0.9565918739132313
+            ]
+          },
+          "grafia_1a5": {
+            "difference": 0.0,
+            "standard_error": 0.0,
+            "approx_95ci": [
+              0.0,
+              0.0
+            ]
+          },
+          "geral": {
+            "difference": 0.09999999999999964,
+            "standard_error": 0.11166528467912105,
+            "approx_95ci": [
+              -0.11886395797107763,
+              0.3188639579710769
+            ]
+          }
+        }
+      }
+    }
+  },
+  "limitations": [
+    "Regras escritas a mao e nao validadas contra julgamento humano.",
+    "Mede aparencia ortografica/fonotatica; nao verifica existencia, origem biblica, etimologia nem frequencia real.",
+    "Nao declara vencedor; nao substitui a avaliacao humana cega."
+  ]
+}

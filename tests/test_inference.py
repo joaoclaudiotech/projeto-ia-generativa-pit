@@ -73,14 +73,23 @@ def test_prevention_of_empty_names(shared_generator: NameGenerator):
             assert len(name.strip()) >= 2, f"Nome vazio ou muito curto gerado: '{name}'"
 
 
-def test_independent_loading_functionality(project_root):
-    """Garante que NameGenerator pode ser instanciado diretamente de forma isolada."""
-    model_path = project_root / "models" / "transformer_best.pt"
-    tokenizer_path = project_root / "data" / "processed" / "tokenizer.json"
-
-    gen = NameGenerator(model_path=model_path, tokenizer_path=tokenizer_path)
+def test_independent_loading_functionality():
+    """Garante que NameGenerator carrega, sem argumentos, o checkpoint oficial."""
+    gen = NameGenerator()
     assert gen.model is not None
     assert gen.tokenizer is not None
+    assert gen.checkpoint_epoch == 11
+    assert gen.model.context_length == 32
+    assert sum(p.numel() for p in gen.model.parameters()) == 28836
+
+    names = gen.generate("brasileiro|popular", num_names=1, seed=99)
+    assert len(names) == 1
+    assert len(names[0]) >= 2
+
+
+def test_historical_checkpoint_still_loads(historical_model_path, tokenizer_path):
+    """Compatibilidade: o checkpoint historico (Transformer original) ainda carrega na inferencia."""
+    gen = NameGenerator(model_path=historical_model_path, tokenizer_path=tokenizer_path)
     assert gen.checkpoint_epoch == 12
 
     names = gen.generate("brasileiro|popular", num_names=1, seed=99)

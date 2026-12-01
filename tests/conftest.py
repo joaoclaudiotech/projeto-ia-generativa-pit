@@ -24,9 +24,26 @@ def tokenizer_path(project_root) -> Path:
     return project_root / "data" / "processed" / "tokenizer.json"
 
 
+# Checkpoint oficial da entrega (ver reports/model_selection_decision.md).
+OFFICIAL_CHECKPOINT = ROOT_DIR / "models" / "experiments_v2" / "transformer_lr_1e-3_v2.pt"
+OFFICIAL_CHECKPOINT_SHA256 = (
+    "b08406b01f6bf3c5dbbae6d28c4e770db092a08111cc9f987212c12a3c80a853"
+)
+
+# Checkpoint historico (Transformer original, LR 3e-4). Mantido apenas para
+# testes de compatibilidade; nao e o modelo usado pela API.
+HISTORICAL_CHECKPOINT = ROOT_DIR / "models" / "transformer_best.pt"
+
+
 @pytest.fixture(scope="session")
-def model_path(project_root) -> Path:
-    return project_root / "models" / "transformer_best.pt"
+def model_path() -> Path:
+    """Checkpoint oficial, o mesmo carregado pela API."""
+    return OFFICIAL_CHECKPOINT
+
+
+@pytest.fixture(scope="session")
+def historical_model_path() -> Path:
+    return HISTORICAL_CHECKPOINT
 
 
 @pytest.fixture(scope="session")

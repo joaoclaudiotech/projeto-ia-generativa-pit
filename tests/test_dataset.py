@@ -4,7 +4,82 @@ from pathlib import Path
 import pandas as pd
 import pytest
 
+from conftest import ROOT_DIR
 
+
+# ------------------------------------------------------------
+# Dados versionados pelo DVC (fora do Git)
+# ------------------------------------------------------------
+# Cada arquivo .dvc corresponde a uma saida recuperada por `dvc pull`.
+# Um teste so e ignorado (skip) quando uma saida DVC de que ele depende esta
+# TOTALMENTE ausente, isto e, os dados ainda nao foram recuperados. Se a saida
+# existe so em parte (por exemplo, um arquivo faltando dentro de
+# data/curated/), o teste roda e falha normalmente.
+
+DVC_OUTPUTS: dict[str, list[str]] = {
+    "data/curated.dvc": [
+        "data/curated/names_train.parquet",
+        "data/curated/names_train.csv",
+        "data/curated/names_validation.parquet",
+        "data/curated/names_validation.csv",
+        "data/curated/names_test.parquet",
+        "data/curated/names_test.csv",
+    ],
+    "data/processed/names_processed.parquet.dvc": [
+        "data/processed/names_processed.parquet",
+    ],
+    "data/processed/names_processed.csv.dvc": [
+        "data/processed/names_processed.csv",
+    ],
+}
+
+
+def missing_dvc_outputs(root: Path, dvc_files: list[str]) -> list[str]:
+    """Devolve os arquivos .dvc cujas saidas nao existem em nenhuma parte."""
+    return [
+        dvc_file
+        for dvc_file in dvc_files
+        if not any((root / path).exists() for path in DVC_OUTPUTS[dvc_file])
+    ]
+
+
+def requires_dvc(*dvc_files: str):
+    """Marca o teste para ser ignorado apenas se os dados DVC nao foram recuperados."""
+    missing = missing_dvc_outputs(ROOT_DIR, list(dvc_files))
+    return pytest.mark.skipif(
+        bool(missing),
+        reason=(
+            f"Dados DVC ausentes ({', '.join(missing)}); "
+            "recupere-os com `dvc pull` (ou regenere com src/data/prepare_data.py "
+            "a partir de data/raw) antes de executar este teste. Ver README, secao 8.2."
+        ),
+    )
+
+
+def test_missing_dvc_outputs_detection(tmp_path: Path):
+    """O criterio de skip so considera ausente uma saida DVC inteiramente faltando."""
+    all_outputs = list(DVC_OUTPUTS)
+
+    # Nada recuperado: todas as saidas ausentes.
+    assert missing_dvc_outputs(tmp_path, all_outputs) == all_outputs
+
+    # Saida parcial (um unico arquivo de data/curated): nao conta como ausente,
+    # para que arquivos faltando ou corrompidos facam os testes falharem.
+    partial = tmp_path / "data" / "curated" / "names_train.parquet"
+    partial.parent.mkdir(parents=True)
+    partial.write_bytes(b"")
+    assert missing_dvc_outputs(tmp_path, ["data/curated.dvc"]) == []
+    assert missing_dvc_outputs(tmp_path, all_outputs) == [
+        "data/processed/names_processed.parquet.dvc",
+        "data/processed/names_processed.csv.dvc",
+    ]
+
+
+@requires_dvc(
+    "data/curated.dvc",
+    "data/processed/names_processed.parquet.dvc",
+    "data/processed/names_processed.csv.dvc",
+)
 def test_dataset_files_exist(project_root: Path):
     """Verifica se os arquivos essenciais de dados nas camadas processed e curated existem."""
     curated_dir = project_root / "data" / "curated"
@@ -26,6 +101,7 @@ def test_dataset_files_exist(project_root: Path):
         assert file_path.stat().st_size > 0, f"Arquivo vazio: {file_path}"
 
 
+@requires_dvc("data/curated.dvc")
 def test_dataset_schema_and_types(project_root: Path):
     """Verifica se o esquema e as colunas obrigatorias estao corretos."""
     train_path = project_root / "data" / "curated" / "names_train.parquet"
@@ -38,6 +114,7 @@ def test_dataset_schema_and_types(project_root: Path):
     assert not (df["name"] == "").any(), "Existem nomes vazios no conjunto de treino"
 
 
+@requires_dvc("data/curated.dvc")
 def test_split_integrity_and_proportions(project_root: Path):
     """Valida as quantidades e proporcoes esperadas dos splits (aproximadamente 80/10/10)."""
     curated_dir = project_root / "data" / "curated"
@@ -64,6 +141,7 @@ def test_split_integrity_and_proportions(project_root: Path):
     assert 0.09 <= (n_test / total) <= 0.11
 
 
+@requires_dvc("data/curated.dvc")
 def test_no_data_leakage_between_splits(project_root: Path):
     """Garante ausencia estrita de vazamento de nomes entre treino, validacao e teste."""
     curated_dir = project_root / "data" / "curated"

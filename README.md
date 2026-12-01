@@ -57,14 +57,24 @@ Script: `src/data/prepare_data.py`. O processamento é em batch e determinístic
 3. **Deduplicação**:
    - Bíblicos: por (nome, gênero). Dos 3.042 registros de nomes próprios, 14 foram excluídos e 1.232 duplicatas removidas, restando 1.796.
    - IBGE: por nome, restando 128.458.
-4. **PROCESSED** (`data/processed/names_processed.{csv,parquet}`): 130.254 registros e 129.837 nomes distintos. Há 413 nomes que aparecem em mais de uma condição, por exemplo um nome bíblico que também consta no IBGE.
+4. **PROCESSED** (`data/processed/names_processed.{csv,parquet}`): 130.254 registros e 129.837 nomes distintos.
+   - 413 nomes distintos aparecem em mais de uma condição: 409 em duas e 4 em três. Por exemplo, um nome bíblico que também consta no IBGE.
+   - Esses nomes geram 417 registros a mais que o número de nomes distintos (409 × 1 + 4 × 2 = 417 = 130.254 − 129.837).
+   - Os números 413 e 417 contam coisas diferentes (nomes e registros excedentes) e são ambos corretos.
 5. **CURATED** (`data/curated/names_{train,validation,test}.{csv,parquet}`): divisão em treino, validação e teste.
 
 Todos os nomes finais usam só `a`–`z` e `-`. O maior tem 21 caracteres.
 
 ### 3.3 Divisão treino / validação / teste
 
-Cada nome normalizado é atribuído a um conjunto pelo hash SHA-256 de `"42:<nome>"`, com proporções aproximadas de 80/10/10. Todos os registros de um mesmo nome ficam no mesmo conjunto. Por isso não há sobreposição de nomes entre os conjuntos; isso foi verificado no script e em `tests/test_dataset.py`.
+Regra implementada em `assign_split` (`src/data/prepare_data.py`):
+- calcula-se o SHA-256 de `"42:<nome normalizado>"`, em que 42 é a seed;
+- os 8 primeiros dígitos hexadecimais, módulo 100, definem um bucket;
+- bucket < 80 vai para treino, < 90 para validação e o restante para teste.
+
+A atribuição é feita uma vez por nome normalizado (`name_key`), e todos os registros desse nome herdam o mesmo conjunto. O objetivo é impedir que o mesmo nome apareça em mais de um conjunto. Isso importa porque 413 nomes aparecem em mais de uma condição: com uma divisão por registro, o mesmo nome poderia estar no treino e no teste.
+
+A ausência de sobreposição foi verificada pelo script, que aborta se um nome cair em dois conjuntos, por `tests/test_dataset.py` e por uma recontagem independente: 0 nomes em comum em treino × validação, treino × teste e validação × teste.
 
 | Condição | Treino | Validação | Teste |
 |---|---:|---:|---:|
@@ -75,7 +85,38 @@ Cada nome normalizado é atribuído a um conjunto pelo hash SHA-256 de `"42:<nom
 | brasileiro\|menos_comum | 33.351 | 4.160 | 4.192 |
 | **Total** | **104.044** | **13.108** | **13.102** |
 
-**A divisão não é estratificada.** As proporções por condição resultam do hash. A condição bíblico|feminino tem pouquíssimos exemplos em validação e teste.
+**A divisão não é estratificada.** As proporções por condição resultam do hash, não de uma amostragem por condição.
+
+**Limitação em relação à rubrica.** A rubrica (`rubrica.md`, item "Qualidade / splits / leakage") cita como evidência esperada "relatórios/scripts de split estratificado sem vazamento". Esta divisão **não atende** à parte "estratificado". Ela atende à parte "sem vazamento" por outra estratégia: o agrupamento por nome.
+
+Por que a divisão foi mantida:
+- todos os experimentos, os checkpoints, a seleção do modelo oficial e a avaliação única no teste foram feitos com esta divisão;
+- refazê-la agora invalidaria esses resultados e exigiria uma nova avaliação no teste.
+
+Consequências:
+- as condições raras ficam com poucos exemplos e proporções sensíveis ao acaso do hash;
+- bíblico|feminino tem 119 nomes no treino, 15 na validação e 16 no teste. As métricas dessa condição têm alta variância;
+- nas três condições brasileiras e em bíblico|masculino, as proporções ficaram próximas de 80/10/10.
+
+**Pendência:** confirmar com o professor se a divisão agrupada por nome, adotada para evitar vazamento, é aceita como alternativa à estratificação.
+
+### 3.4 Os cinco Vs e o processamento em lote
+
+Os números abaixo foram conferidos nos arquivos de `data/` e em `reports/metrics/dataset_summary.json`.
+
+| V | Neste projeto |
+|---|---|
+| **Volume** | Fontes brutas: 3.067 registros no JSON da Theographic e 330.059 linhas no Parquet do IBGE (2,2 MB no total). Dataset processado: 130.254 registros e 129.837 nomes distintos, sendo 1.796 da Theographic e 128.458 do IBGE. Por condição: bíblico masculino 1.646, bíblico feminino 150, brasileiro popular 43.072, intermediário 43.683 e menos comum 41.703. É um volume pequeno, que cabe em memória e é processado em CPU. |
+| **Velocidade** | Os dados são estáticos: um snapshot do Censo 2022 e um conjunto de metadados bíblicos. Foram coletados uma vez e processados **em lote** por `prepare_data.py`. Não há streaming nem ingestão em tempo real. |
+| **Variedade** | Duas fontes com formatos diferentes: JSON (Theographic), com nome, gênero e marcação de nome próprio, e Parquet (IBGE), com nome, tipo, frequência e ranking. Elas são unificadas no esquema `theme, profile, name, source, frequency, rank, name_key, split`, com 2 temas e 5 condições. As saídas ficam em CSV e Parquet, nas camadas RAW, PROCESSED e CURATED. Os nomes bíblicos estão em grafia inglesa; os do IBGE, em português. |
+| **Veracidade** | Proveniência, licenças e SHA-256 dos arquivos brutos estão em `data/manifest.json`; os hashes conferem com os arquivos atuais. Normalização: Unicode NFC, espaços e casefold. Há deduplicação e validações no script (sem nomes vazios ou nulos; aborta se houver vazamento). As saídas são versionadas por hash no DVC. Limitações: os nomes bíblicos dependem da extração do primeiro nome e da marcação de gênero da fonte. A frequência do IBGE só representa a popularidade no Censo 2022. Os limites popular, intermediário e menos comum são decisões deste projeto. Não há um relatório de qualidade dedicado além de `dataset_summary.json` e dos testes. |
+| **Valor** | Os dados fornecem pares (condição, nome) suficientes para treinar e validar um gerador de nomes condicionado por categoria e comparar o modelo com um baseline, com proveniência rastreável e licença compatível com uso acadêmico. A condição bíblico feminino tem poucos exemplos, o que limita o valor dos dados para essa categoria. |
+
+**Por que processamento em lote.**
+- As fontes não mudam em tempo real: o Censo e os metadados bíblicos são publicados como versões fechadas.
+- Um único processamento determinístico, com seed e hash fixos, gera sempre as mesmas camadas e a mesma divisão. Isso é necessário para que experimentos, checkpoints e a avaliação no teste continuem comparáveis.
+- Cada etapa (RAW → PROCESSED → CURATED) pode ser validada e rastreada pelos hashes do manifesto e do DVC antes do treino.
+- Um pipeline de streaming acrescentaria filas, estado e monitoramento sem benefício para dados estáticos de cerca de 130 mil registros.
 
 ## 4. Experimentos
 
@@ -254,16 +295,32 @@ A API carrega na inicialização o checkpoint oficial (`DEFAULT_MODEL_PATH` em `
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-São 115 testes, em 8 arquivos:
+São 116 testes, em 8 arquivos:
 - tokenizer;
 - Transformer (forward, máscara causal, backward);
-- dataset (schema, splits, ausência de vazamento);
+- dataset (schema, splits, ausência de vazamento, critério de detecção dos dados DVC);
 - checkpoint oficial (metadados, SHA-256 e se é o padrão da API), com compatibilidade também do checkpoint histórico;
 - inferência;
 - API (`/health`, `/generate`, erros 400 e 422, `/docs`, interface);
 - avaliação automatizada e avaliação cega.
 
 Nenhum teste reavalia o modelo no conjunto de teste.
+
+**Testes que dependem dos dados DVC.** Quatro testes de `tests/test_dataset.py` leem `data/curated/` e `data/processed/names_processed.*`. Esses arquivos não estão no Git, e sim no DVC (`data/curated.dvc` e `data/processed/names_processed.{csv,parquet}.dvc`).
+
+- **Se a saída DVC inteira estiver ausente** (por exemplo, num clone novo), o teste aparece como `SKIPPED`, com a mensagem "Dados DVC ausentes (…)".
+- **Se a saída existir só em parte** (um arquivo faltando ou corrompido), o teste roda e falha normalmente.
+- Os demais 112 testes não dependem desses dados: o `tokenizer.json` e os checkpoints estão no Git.
+
+Para executar os testes de dados, recupere os dados antes de rodar o pytest:
+
+```powershell
+dvc pull
+```
+
+**Limitação atual:** o DVC ainda não tem remote configurado (`.dvc/config` está vazio). Por isso, num clone novo, o `dvc pull` só vai funcionar depois que um remote for configurado. Até lá, as alternativas são:
+- na máquina original, onde o cache DVC existe: `dvc checkout`;
+- em qualquer máquina: baixar as fontes brutas pelas URLs de `data/manifest.json`, conferir o SHA-256, colocá-las em `data/raw/` e regenerar com `src/data/prepare_data.py`. O processo é determinístico e deve produzir as mesmas camadas e a mesma divisão. Confira as contagens com `reports/metrics/dataset_summary.json`.
 
 ### 8.3 Reprodução do pipeline
 

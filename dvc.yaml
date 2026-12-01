@@ -1,0 +1,24 @@
+stages:
+  prepare_data:
+    cmd: python src/data/prepare_data.py
+    deps:
+    - data/raw/ibge_name_ranking.parquet
+    - data/raw/theographic_people.json
+    - src/data/prepare_data.py
+    outs:
+    - data/curated
+    - data/processed/names_processed.csv
+    - data/processed/names_processed.parquet
+    metrics:
+    - reports/metrics/dataset_summary.json:
+        cache: false
+  build_tokenizer:
+    cmd: python src/data/tokenizer.py
+    deps:
+    - data/curated/names_test.parquet
+    - data/curated/names_train.parquet
+    - data/curated/names_validation.parquet
+    - src/data/tokenizer.py
+    outs:
+    - data/processed/tokenizer.json:
+        cache: false

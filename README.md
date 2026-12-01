@@ -22,6 +22,19 @@ Nenhum modelo pré-treinado nem API comercial é usado. Os nomes gerados são si
 
 ## 2. Arquitetura
 
+Visão geral dos componentes, da origem dos dados até a aplicação:
+
+| Componente | Onde está | Seção |
+|---|---|---|
+| Camadas RAW → PROCESSED → CURATED | `data/raw/`, `data/processed/`, `data/curated/` | 3 |
+| Pipeline de preparação (estágio DVC `prepare_data`) | `src/data/prepare_data.py`, `dvc.yaml` | 3.2 e 7.2 |
+| Tokenizer por caractere (estágio DVC `build_tokenizer`) | `src/data/tokenizer.py`, `data/processed/tokenizer.json` | 7.2 |
+| Baseline bigrama condicional | `src/models/bigram.py`, `src/training/train_bigram.py` | 4.1 |
+| Transformer causal (modelo oficial) | `src/models/transformer.py`, `models/experiments_v2/transformer_lr_1e-3_v2.pt` | 2 e 5 |
+| Inferência (temperatura e top-k) | `src/models/inference.py` | 8.1 |
+| API FastAPI e interface web | `src/api/main.py`, `src/api/static/index.html` | 8.1 |
+| Docker (só inferência) | `Dockerfile`, `.dockerignore`, `requirements-api.txt` | 7.4 |
+
 | Item | Modelo oficial |
 |---|---|
 | Tipo | Transformer causal decoder-only por caractere, condicionado por token de categoria |
@@ -34,16 +47,28 @@ A atenção usa máscara causal. Cada bloco tem atenção multi-cabeça, feed-fo
 
 ## 3. Dados
 
-### 3.1 Fontes e licenças
+### 3.1 Fontes, proveniência e licenças
 
-Detalhes, hashes SHA-256 e atribuições estão em [`data/manifest.json`](data/manifest.json).
+Detalhes, hashes SHA-256 e atribuições estão em [`data/manifest.json`](data/manifest.json). Os hashes abaixo conferem com os arquivos de `data/raw/`.
 
-| Fonte | Arquivo bruto | Licença |
-|---|---|---|
-| Theographic Bible Metadata (Robert Rouse e colaboradores), via Free Use Bible API | `data/raw/theographic_people.json` (3.067 registros) | CC BY-SA 4.0 |
-| IBGE — Nomes no Brasil, Censo 2022, compilação de Gabriel Lobo (Hugging Face `olob0/ibge-nomes-no-brasil-2022`) | `data/raw/ibge_name_ranking.parquet` (330.059 registros) | CC BY 4.0 (compilação). Segundo a página da compilação, os dados originais do IBGE são de domínio público. |
+**Theographic Bible Metadata** (Robert Rouse e colaboradores), obtido pela Free Use Bible API
+- Arquivo: `data/raw/theographic_people.json`, com 3.067 registros; 1.796 foram usados depois da limpeza.
+- URL de origem: https://bible.helloao.org/api/d/theographic/people.json
+- Projeto original: https://github.com/robertrouse/theographic-bible-metadata
+- SHA-256: `d7200cc23330d3f53f6c6d1acf4a510d3f6be432e9bcd71f43c26373483fdafc`
+- Licença: **CC BY-SA 4.0** (https://creativecommons.org/licenses/by-sa/4.0/). Ela está declarada no próprio arquivo bruto (`dataset.licenseUrl`) e no manifesto. Exige atribuição e que derivados sejam compartilhados pela mesma licença.
 
-Como a fonte Theographic é CC BY-SA 4.0, derivados redistribuídos desses dados devem manter atribuição e a mesma licença.
+**IBGE — Nomes no Brasil, Censo 2022**, compilação de Gabriel Lobo (@olob0)
+- Arquivo: `data/raw/ibge_name_ranking.parquet`, com 330.059 registros (nomes e sobrenomes); 128.458 nomes foram usados.
+- URL da compilação: https://huggingface.co/datasets/olob0/ibge-nomes-no-brasil-2022
+- Fonte original: https://censo2022.ibge.gov.br/nomes/
+- SHA-256: `635691d3ce52eb59c242ecb886dbaab62b4b42e6bed4b4f1766f8c6725636c64`
+- Licença: o manifesto registra "CC BY 4.0 (compilação)" e a nota de que os dados originais do IBGE seriam de domínio público. **Essa informação não foi verificada de forma independente** (o arquivo `.parquet` não traz licença embutida) e precisa ser confirmada na página da compilação e na política do IBGE.
+
+**Uso e redistribuição dos dados.** Este repositório **não publica** os dados brutos nem os derivados: eles ficam fora do Git e só no DVC local.
+- Não se afirma aqui que os dados derivados possam ser redistribuídos livremente. Eles combinam uma fonte CC BY-SA 4.0 com uma compilação cuja licença ainda não foi confirmada.
+- Antes de qualquer publicação (por exemplo, num remote DVC público), é preciso confirmar a licença da compilação do IBGE e respeitar a atribuição e o compartilhamento pela mesma licença exigidos pela fonte Theographic.
+- Este texto não é uma análise jurídica.
 
 ### 3.2 Pipeline (RAW → PROCESSED → CURATED)
 
@@ -110,7 +135,7 @@ Os números abaixo foram conferidos nos arquivos de `data/` e em `reports/metric
 | **Velocidade** | Os dados são estáticos: um snapshot do Censo 2022 e um conjunto de metadados bíblicos. Foram coletados uma vez e processados **em lote** por `prepare_data.py`. Não há streaming nem ingestão em tempo real. |
 | **Variedade** | Duas fontes com formatos diferentes: JSON (Theographic), com nome, gênero e marcação de nome próprio, e Parquet (IBGE), com nome, tipo, frequência e ranking. Elas são unificadas no esquema `theme, profile, name, source, frequency, rank, name_key, split`, com 2 temas e 5 condições. As saídas ficam em CSV e Parquet, nas camadas RAW, PROCESSED e CURATED. Os nomes bíblicos estão em grafia inglesa; os do IBGE, em português. |
 | **Veracidade** | Proveniência, licenças e SHA-256 dos arquivos brutos estão em `data/manifest.json`; os hashes conferem com os arquivos atuais. Normalização: Unicode NFC, espaços e casefold. Há deduplicação e validações no script (sem nomes vazios ou nulos; aborta se houver vazamento). As saídas são versionadas por hash no DVC. Limitações: os nomes bíblicos dependem da extração do primeiro nome e da marcação de gênero da fonte. A frequência do IBGE só representa a popularidade no Censo 2022. Os limites popular, intermediário e menos comum são decisões deste projeto. Não há um relatório de qualidade dedicado além de `dataset_summary.json` e dos testes. |
-| **Valor** | Os dados fornecem pares (condição, nome) suficientes para treinar e validar um gerador de nomes condicionado por categoria e comparar o modelo com um baseline, com proveniência rastreável e licença compatível com uso acadêmico. A condição bíblico feminino tem poucos exemplos, o que limita o valor dos dados para essa categoria. |
+| **Valor** | Os dados fornecem pares (condição, nome) suficientes para treinar e validar um gerador de nomes condicionado por categoria e comparar o modelo com um baseline, com proveniência rastreável, para uso acadêmico; a redistribuição depende de confirmação de licença (seção 3.1). A condição bíblico feminino tem poucos exemplos, o que limita o valor dos dados para essa categoria. |
 
 **Por que processamento em lote.**
 - As fontes não mudam em tempo real: o Censo e os metadados bíblicos são publicados como versões fechadas.
@@ -230,20 +255,72 @@ O banco (`mlflow.db`) e os artefatos (`mlruns/`) ficam só na máquina local e s
 
 Depois, acesse http://127.0.0.1:5000.
 
-### 7.2 DVC
+### 7.2 DVC: versionamento e pipeline de dados
 
-O DVC está inicializado (`.dvc/`). Os dados são versionados por `data/raw.dvc`, `data/curated.dvc` e `data/processed/names_processed.{csv,parquet}.dvc`; os arquivos de dados em si são ignorados pelo Git.
+Os arquivos de dados ficam fora do Git e são versionados pelo DVC 3.67.1. Dois mecanismos convivem:
 
-Limitações atuais:
-- **não há remote configurado**, então `dvc pull` não funciona em outra máquina;
-- **não há `dvc.yaml`/`dvc.lock`**, ou seja, não há pipeline `dvc repro`;
-- os checkpoints `.pt` são versionados diretamente no Git.
+- **`data/raw.dvc`**: ponteiro que versiona os 2 arquivos brutos de `data/raw/`, a entrada do pipeline.
+- **`dvc.yaml`**: declara o pipeline de dados, com dois estágios:
 
-Para reproduzir os dados, baixe os dois arquivos brutos pelas URLs de `data/manifest.json`, confira o SHA-256 e coloque-os em `data/raw/`.
+| Estágio | Comando | Dependências | Saídas |
+|---|---|---|---|
+| `prepare_data` | `python src/data/prepare_data.py` | `src/data/prepare_data.py`, `data/raw/theographic_people.json`, `data/raw/ibge_name_ranking.parquet` | `data/processed/names_processed.csv`, `data/processed/names_processed.parquet`, `data/curated/` (6 arquivos); métrica `reports/metrics/dataset_summary.json` (`cache: false`, continua no Git) |
+| `build_tokenizer` | `python src/data/tokenizer.py` | `src/data/tokenizer.py`, `data/curated/names_{train,validation,test}.parquet` | `data/processed/tokenizer.json` (`cache: false`, continua no Git) |
 
-### 7.3 Docker
+- **`dvc.lock`**: registra o MD5 e o tamanho de cada dependência e saída. Esses hashes são os mesmos dos ponteiros antigos e dos arquivos oficiais.
+- **Migração.** Antes, `data/curated.dvc` e `data/processed/names_processed.{csv,parquet}.dvc` versionavam essas saídas de forma independente. Eles foram removidos com `dvc remove`, sem `--outs` (sem apagar dados), porque as saídas passaram a ser geridas pelo estágio `prepare_data`. O lock foi gerado com `dvc commit`, sem executar os scripts.
+- **O pipeline não contém treino, avaliação, geração de nomes nem checkpoints.** É um pipeline de **preparação de dados**, não um pipeline completo de treino e implantação. Os scripts de treino e avaliação são executados à parte (seção 8.3), e os checkpoints são versionados no Git.
 
-O `Dockerfile` empacota **somente a API de inferência** com o checkpoint oficial v2. A imagem não treina modelos e não contém datasets, relatórios, avaliação cega, MLflow nem `.env`. Testado com Docker 29.9.3 (Docker Desktop, Windows): build, execução, `/`, `/health`, `/generate` nas 5 condições, `/docs` e a interface web.
+**Cache e remote.**
+- O **cache** (`.dvc/cache/`, local e fora do Git) guarda o conteúdo dos arquivos, endereçado por hash.
+- Um **remote** é uma segunda cópia desse cache, de onde outra pessoa ou máquina pode recuperar os dados com `dvc pull`.
+
+Comandos:
+
+```powershell
+.\.venv\Scripts\dvc.exe status
+```
+
+Esse comando compara os arquivos com o `dvc.lock`. Se tudo estiver em dia, responde "Data and pipelines are up to date."
+
+```powershell
+.\.venv\Scripts\dvc.exe repro
+```
+
+Esse comando só executa os estágios cujas dependências mudaram. Se nada mudou, não executa nada. Quando executa, **apaga e regenera** `data/processed` e `data/curated` (e reescreve `dataset_summary.json` e `tokenizer.json`). **Ele não treina nem avalia modelos**, porque o pipeline só contém os dois estágios de dados.
+
+**Reprodutibilidade comprovada.** Os dois scripts foram executados numa cópia isolada do projeto, a partir dos arquivos de `data/raw/`. Os 10 artefatos gerados (2 processed, 6 curated, `tokenizer.json` e `dataset_summary.json`) saíram **idênticos byte a byte** aos oficiais: mesmo MD5 e mesmo SHA-256. Isso inclui o Parquet de teste usado na avaliação final.
+
+Essa comprovação vale para o ambiente em que foi feita:
+- Windows;
+- Python 3.13.17;
+- pandas 3.1.1;
+- pyarrow 26.0.1;
+- DVC 3.67.1.
+
+Em outro sistema operacional ou com outras versões, o conteúdo deve ser o mesmo, mas os bytes podem mudar (metadados do Parquet, fim de linha dos CSV); isso não foi testado.
+
+### 7.3 Backup local do DVC
+
+Existe um remote **local**, `local_storage`, em `C:\dvc-storage\ia-generativa-pit`, fora da pasta do projeto e do OneDrive.
+- Ele está configurado em `.dvc/config.local`, que é ignorado pelo Git. O `.dvc/config` versionado continua vazio.
+- O backup recebeu os **12 objetos** do cache (**25.220.514 bytes**) e está sincronizado com o cache: `dvc status -c -r local_storage` responde "Cache and remote 'local_storage' are in sync."
+- A recuperação foi validada num repositório temporário isolado, com cache vazio e só os ponteiros. O `dvc pull` recuperou os 10 arquivos de dados com MD5 e SHA-256 idênticos aos oficiais.
+
+Limitações:
+- O backup está **no mesmo disco físico (C:)** do projeto. Protege contra apagar ou corromper a pasta do projeto, mas **não contra falha do disco** ou perda da máquina.
+- A configuração do remote é local e **não é compartilhada pelo Git**.
+- **Não existe remote público nem remoto externo configurado.** Num clone novo, `dvc pull` só funciona depois de configurar um remote acessível.
+- Publicar os dados num remote externo depende da confirmação de licença (seção 3.1).
+
+### 7.4 Docker
+
+O `Dockerfile` empacota **somente a API de inferência** com o checkpoint oficial v2. A imagem não treina modelos e não contém datasets, relatórios, avaliação cega, MLflow nem `.env`. Testado localmente com Docker 29.9.3 (Docker Desktop, Windows):
+- build e execução, com o usuário `appuser`;
+- `HEALTHCHECK` "healthy";
+- `/` e `/health` (época 11);
+- `/generate` nas 5 condições, mais condição inválida (400) e `num_names` 0 (422);
+- `/docs` e a interface web gerando nomes.
 
 Como a imagem foi montada:
 - **Base:** `python:3.13-slim`, a mesma versão de Python do projeto, sem ferramentas de compilação.
@@ -308,6 +385,20 @@ Limitações:
 - a porta 8000 do host precisa estar livre;
 - a imagem não foi publicada em nenhum registry.
 
+### 7.5 Monitoramento e operação
+
+**Não implementado.** O projeto não tem Prometheus, Grafana, Evidently, rota `/metrics`, detecção de drift, Kubernetes nem CI/CD; foi feita uma busca no código, nas dependências e no Dockerfile.
+
+O que existe hoje:
+- o endpoint `/health`;
+- o `HEALTHCHECK` do Docker;
+- logs da API, com condição, quantidade de nomes e latência de cada geração.
+
+Como plano, não como funcionalidade entregue:
+- monitorar latência (p95), taxa de erros 4xx/5xx e distribuição das condições pedidas;
+- expor métricas para Prometheus e Grafana se houvesse uso real;
+- em caso de degradação, comparar com a versão anterior e retreinar ou reverter.
+
 ## 8. Instalação e execução
 
 Requisitos: Python 3.13, apenas CPU. As versões estão fixadas em `requirements.txt`.
@@ -369,7 +460,11 @@ São 116 testes, em 8 arquivos:
 
 Nenhum teste reavalia o modelo no conjunto de teste.
 
-**Testes que dependem dos dados DVC.** Quatro testes de `tests/test_dataset.py` leem `data/curated/` e `data/processed/names_processed.*`. Esses arquivos não estão no Git, e sim no DVC (`data/curated.dvc` e `data/processed/names_processed.{csv,parquet}.dvc`).
+**Testes que dependem dos dados DVC.** Quatro testes de `tests/test_dataset.py` leem `data/curated/` e `data/processed/names_processed.*`. Esses arquivos não estão no Git: são saídas do estágio DVC `prepare_data`.
+
+A mensagem de skip lista os caminhos dos arquivos de dados ausentes e informa que eles são saídas do pipeline DVC (`dvc.yaml`/`dvc.lock`, a partir de `data/raw.dvc`). Ela indica duas alternativas de recuperação:
+- `dvc pull`, depois de configurar um remote DVC acessível, já que o repositório não define um remote compartilhado;
+- `dvc repro`, com os dados RAW presentes em `data/raw/`.
 
 - **Se a saída DVC inteira estiver ausente** (por exemplo, num clone novo), o teste aparece como `SKIPPED`, com a mensagem "Dados DVC ausentes (…)".
 - **Se a saída existir só em parte** (um arquivo faltando ou corrompido), o teste roda e falha normalmente.
@@ -381,9 +476,9 @@ Para executar os testes de dados, recupere os dados antes de rodar o pytest:
 dvc pull
 ```
 
-**Limitação atual:** o DVC ainda não tem remote configurado (`.dvc/config` está vazio). Por isso, num clone novo, o `dvc pull` só vai funcionar depois que um remote for configurado. Até lá, as alternativas são:
-- na máquina original, onde o cache DVC existe: `dvc checkout`;
-- em qualquer máquina: baixar as fontes brutas pelas URLs de `data/manifest.json`, conferir o SHA-256, colocá-las em `data/raw/` e regenerar com `src/data/prepare_data.py`. O processo é determinístico e deve produzir as mesmas camadas e a mesma divisão. Confira as contagens com `reports/metrics/dataset_summary.json`.
+**Limitação atual:** o repositório não define nenhum remote compartilhado (`.dvc/config` está vazio). O único remote existente, `local_storage`, está configurado só na máquina original (seção 7.3). Por isso, num clone novo, o `dvc pull` só funciona depois de configurar um remote acessível. Até lá, as alternativas são:
+- na máquina original: `dvc pull -r local_storage` ou `dvc checkout`, a partir do cache;
+- em qualquer máquina: baixar as fontes brutas pelas URLs da seção 3.1, conferir o SHA-256, colocá-las em `data/raw/` e regenerar com `dvc repro`, ou com os dois scripts na ordem da seção 8.3. Confira o resultado com `dvc status`, com as contagens de `reports/metrics/dataset_summary.json` e com os testes.
 
 ### 8.3 Reprodução do pipeline
 
@@ -391,6 +486,8 @@ Na ordem, a partir da raiz do projeto:
 
 1. `src/data/prepare_data.py`: gera `data/processed`, `data/curated` e `reports/metrics/dataset_summary.json`.
 2. `src/data/tokenizer.py`: vocabulário construído só com o treino, salvo em `data/processed/tokenizer.json`.
+
+   Os passos 1 e 2 são os estágios `prepare_data` e `build_tokenizer` do `dvc.yaml` e podem ser executados juntos com `dvc repro` (seção 7.2). Não é preciso executá-los quando `dvc status` já indica que tudo está em dia.
 3. `src/training/train_bigram.py` e `src/training/train_transformer.py`: baselines históricos. **Atenção:** os dois avaliam o teste ao final e sobrescrevem os checkpoints e as métricas históricas.
 4. `src/training/experiment_lr_v2.py` e `src/training/experiment_architecture_ablation.py`: experimentos só com treino e validação.
 5. `src/training/create_experiment_report.py`: relatório consolidado.
@@ -411,7 +508,7 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 ├── models/               # Checkpoints: oficial em experiments_v2/, histórico transformer_best.pt
 ├── reports/
 │   ├── figures/          # Curvas de treino e validação, comparações
-│   ├── metrics/          # JSONs de treino, experimentos, avaliações e teste final
+│   ├── metrics/          # JSONs de treino, experimentos, avaliações; final_evaluation/ (teste final)
 │   ├── experiment_comparison.md
 │   ├── model_selection_decision.md
 │   └── qualitative_analysis_v2.md
@@ -424,7 +521,9 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 │   └── api/              # FastAPI e interface (static/index.html)
 ├── tests/                # pytest
 ├── anotacoes/            # Anotações semanais de estudo
+├── dvc.yaml, dvc.lock    # Pipeline DVC de dados (prepare_data, build_tokenizer) e hashes
 ├── Dockerfile            # Imagem da API de inferência (com .dockerignore e requirements-api.txt)
+├── requirements.txt      # Ambiente completo (versões fixadas)
 ├── minigpt.py            # Código-base da aula (professor)
 ├── cronograma.md
 └── rubrica.md
@@ -437,15 +536,18 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 - Nenhum modelo tem convergência comprovada em 12 épocas. O modelo maior, o original e o LR 1e-4 tiveram o melhor resultado na última época.
 - O controle condicional é fraco: só 2/25 nomes na categoria pedida, e 10/25 cópias do treino.
 - A avaliação automatizada é heurística, tem efeito teto e não substitui avaliação humana. A avaliação humana cega não foi realizada.
-- A divisão não é estratificada. A condição bíblico|feminino tem 119/15/16 exemplos, então as métricas dessa condição são ruidosas.
+- A divisão foi agrupada por nome normalizado, mas **não é estratificada**. A condição bíblico|feminino tem só 150 nomes (119 no treino, 15 na validação e 16 no teste), então as métricas dessa condição são ruidosas.
 - A loss mede a previsão de caracteres de nomes reais, não a qualidade nem a originalidade dos nomes gerados.
 - Os nomes bíblicos estão na grafia inglesa da fonte, e só o primeiro nome foi mantido.
 - As categorias brasileiras dependem de limites de frequência definidos neste projeto.
-- O conjunto de teste já foi usado para o modelo oficial e não deve orientar novos ajustes.
+- A avaliação final no teste foi executada **uma única vez** para o modelo oficial. Ela não deve ser repetida, nem usada para ajustar ou escolher modelos.
 
 **Técnicas**
 - Os runs do MLflow foram importados depois do treino e ficam só na máquina local.
-- O DVC não tem remote nem `dvc.yaml`/`dvc.lock`.
+- O DVC tem pipeline (`dvc.yaml`/`dvc.lock`) e um backup local no mesmo disco (C:), mas nenhum remote compartilhado. Um clone novo não recupera os dados com `dvc pull` sem configurar um remote.
+- A reprodução byte a byte dos dados foi comprovada só no ambiente da seção 7.2.
+- A licença da compilação do IBGE não foi verificada de forma independente. Por isso, os dados não são publicados.
+- Ao registrar o pipeline, o DVC também guardou no cache local cópias das duas saídas `cache: false` (`tokenizer.json` e `dataset_summary.json`) e um registro de execução ("run-cache"). É aditivo e não afeta os dados nem o backup.
 - O Docker cobre só a API de inferência. Treino, avaliação e MLflow rodam no ambiente virtual local.
 - O caminho do checkpoint está fixo no código; não há variável de ambiente.
 - O `/health` informa a época, mas não o arquivo do checkpoint.
@@ -453,12 +555,157 @@ Todos os experimentos usam seed 42 em CPU. Pequenas diferenças numéricas entre
 
 ## 11. Uso responsável
 
-Os nomes gerados são sugestões sintéticas. Não representam identidade, origem religiosa, histórica ou étnica comprovada, nem a frequência real de uso. Os dados vêm de fontes públicas e licenciadas (seção 3.1). O projeto não coleta dados de usuários.
+Os nomes gerados são sugestões sintéticas. Não representam identidade, origem religiosa, histórica ou étnica comprovada, nem a frequência real de uso. Os dados vêm de fontes públicas com proveniência registrada (seção 3.1). Os dados brutos e derivados não são redistribuídos por este repositório. O projeto não coleta dados de usuários.
 
 ## 12. Créditos
 
 - `minigpt.py` é o código-base fornecido em aula pelo professor da disciplina e serviu de ponto de partida para entender o MiniGPT.
 - Pipeline de dados, tokenizer, modelos, treinos, experimentos, avaliações, API, interface e testes deste repositório foram desenvolvidos neste projeto.
-- Dados: Theographic Bible Metadata (CC BY-SA 4.0) e IBGE Censo 2022 via compilação `olob0/ibge-nomes-no-brasil-2022` (CC BY 4.0).
+- Dados:
+  - Theographic Bible Metadata, de Robert Rouse e colaboradores, licença CC BY-SA 4.0;
+  - IBGE, Nomes no Brasil, Censo 2022, pela compilação `olob0/ibge-nomes-no-brasil-2022` de Gabriel Lobo. A licença da compilação está registrada no manifesto como CC BY 4.0, ainda sem verificação independente (seção 3.1).
 
 Planejamento e critérios: [`cronograma.md`](cronograma.md) e [`rubrica.md`](rubrica.md).
+
+## 13. Entrega
+
+O guia de estudo da defesa individual diz que a entrega é um ZIP do projeto ou um link GitHub público, com `ENTREGA_IA.json` na raiz, README, dependências, código, dados ou acesso autorizado/versionado, treinamento, métricas, experimentos, checkpoint, testes e evidências de execução, sem `.venv`, chaves ou dados pessoais. Esse guia não é o edital oficial.
+
+Situação:
+- **Link GitHub:** https://github.com/joaoclaudiotech/projeto-ia-generativa-pit é acessível sem login, ou seja, público. O repositório não contém `.venv`, `.env`, credenciais, `mlflow.db`, `mlruns/`, os dados RAW e derivados (só no DVC), a chave da avaliação cega nem o arquivo de amostras por modelo.
+- **`ENTREGA_IA.json`: pendente.** O arquivo não existe, e nem o projeto nem o guia definem o formato esperado pelo painel. Ele não será criado com um formato inventado: **é preciso obter o schema com o professor ou responsável pelo painel.**
+- **Dados:** o "acesso autorizado/versionado" é atendido pelos ponteiros DVC, pelo `dvc.lock` e pelas URLs e SHA-256 da seção 3.1. Os dados não são publicados enquanto a licença da compilação do IBGE não for confirmada.
+- **ZIP (alternativa):** um ZIP deve ser gerado a partir dos arquivos versionados (por exemplo, `git archive`), não da pasta de trabalho, para não incluir `.venv`, `mlflow.db`, `mlruns/`, `.dvc/cache`, `.dvc/config.local`, `data/` ou os arquivos ignorados da avaliação cega.
+
+## 14. Preparação para a defesa individual
+
+Referência: guia de estudo "Defenda a sua IA", material complementar que não é o edital oficial. O guia sugere **10 a 12 minutos** mais perguntas, e **o tempo deve ser confirmado com o professor.** Use só os números reais abaixo; todos estão nos arquivos citados.
+
+### 14.1 Roteiro
+
+| Tempo | Bloco | O que dizer, com os dados deste projeto |
+|---|---|---|
+| ~1 min | Problema | Gerar nomes próprios condicionados a 5 categorias (bíblico masculino e feminino; brasileiro popular, intermediário e menos comum). Entrada: a categoria; saída: nomes gerados caractere por caractere. Métrica: macro loss (entropia cruzada média por categoria). |
+| ~3 min | Big Data | 2 fontes (Theographic em JSON, IBGE em Parquet) com ingestão em lote. 5 Vs (seção 3.4). RAW → PROCESSED → CURATED. 130.254 registros e 129.837 nomes únicos. Divisão por hash do nome (seed 42): 104.044 / 13.108 / 13.102, sem sobreposição, **não estratificada**; bíblico feminino com 150 nomes. |
+| ~3 min | IA | Baseline bigrama; Transformer causal com 28.836 parâmetros; loss; forward, `loss.backward()` e `optimizer.step()`; curvas; 3 runs de learning rate comparáveis; seleção pela validação (2,052469); teste executado uma única vez (macro 2,050700) contra o bigrama (2,405078). |
+| ~3 min | MLOps | Git (histórico); DVC (`data/raw.dvc`, `dvc.yaml` com 2 estágios de dados, `dvc.lock`, backup local); MLflow (6 runs, das quais 3 controladas); 116 testes; API FastAPI; Docker validado. Monitoramento ainda não implementado. |
+| ~1–2 min | Demonstração e conclusão | Gerar nomes ao vivo; mostrar uma limitação real (controle condicional fraco, cópias do treino) e os próximos passos. |
+
+### 14.2 Evidências para ter abertas
+
+- **Fonte e manifesto:** `data/manifest.json` e README, seção 3.1.
+- **Preparação e divisão:** `src/data/prepare_data.py` (função `assign_split`) e `reports/metrics/dataset_summary.json`.
+- **Arquitetura:** `src/models/transformer.py`; baseline em `src/models/bigram.py`.
+- **Treino:** `src/training/experiment_lr_v2.py` (laço com forward, loss, backward e `optimizer.step()`; a loss é calculada por `calculate_sample_losses`, em `src/training/train_transformer.py`).
+- **Curvas:** `reports/figures/lr_v2_training_balanced_loss.png`, `reports/figures/lr_v2_validation_macro_loss.png`, `reports/figures/lr_v2_best_validation_comparison.png` e `reports/figures/all_experiments_validation_comparison.png`.
+- **Experimentos:** `reports/experiment_comparison.md`.
+- **Checkpoint e seleção:** `models/experiments_v2/transformer_lr_1e-3_v2.pt` e `reports/model_selection_decision.md`.
+- **Avaliação final já registrada:** `reports/metrics/final_evaluation/final_test_evaluation.md`.
+- **Avaliação qualitativa:** `reports/qualitative_analysis_v2.md`.
+- **MLflow:** interface local (seção 7.1).
+- **DVC:** `dvc.yaml`, `dvc.lock` e `data/raw.dvc`.
+- **Testes:** `tests/`.
+- **API e Docker:** `src/api/main.py` e `Dockerfile`.
+
+### 14.3 Comandos seguros para a demonstração
+
+Esses comandos não alteram dados nem consomem o teste:
+
+```powershell
+git log --oneline -10
+```
+
+```powershell
+.\.venv\Scripts\dvc.exe dag
+```
+
+```powershell
+.\.venv\Scripts\dvc.exe status
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m mlflow ui --backend-store-uri sqlite:///mlflow.db
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+```powershell
+docker ps
+```
+
+Com o contêiner (seção 7.4) ou a API local (seção 8.1) no ar, abra http://localhost:8000/, http://localhost:8000/docs e http://localhost:8000/health. Gere nomes com uma condição válida e mostre o erro 400 de uma condição inválida.
+
+**Não executar na demonstração:**
+- `dvc repro`, que regenera os dados;
+- `src/training/train_*.py`, que retreinam e reavaliam o teste, sobrescrevendo checkpoints e métricas históricas;
+- `src/evaluation/final_test_evaluation.py --split test`, porque o teste já foi usado.
+
+### 14.4 Perguntas prováveis e respostas baseadas em evidências (rascunho do aluno)
+
+**Por que um Transformer?**
+- A tarefa é gerar sequências: o próximo caractere depende dos anteriores e da categoria.
+- A atenção causal permite usar todo o prefixo do nome, e não só o último caractere, como faz o bigrama.
+- Evidência: macro loss de validação 2,052 contra 2,427 do bigrama.
+
+**Diferença entre o baseline e o modelo oficial**
+- O bigrama condicional (6.480 parâmetros) só olha o caractere anterior e a categoria.
+- O Transformer (28.836 parâmetros) olha todo o contexto até 32 tokens.
+- Validação: 2,426722 contra 2,052469. Teste, avaliado uma vez: macro 2,405078 contra 2,050700 e token 2,371120 contra 1,990445. O Transformer foi melhor nas 5 categorias.
+
+**Loss e perplexidade**
+- A loss é a entropia cruzada do próximo caractere, sem o PAD.
+- A perplexidade é exp(loss). Valores **derivados** dos números registrados, não calculados por um script do projeto:
+  - teste, token: exp(1,990445) ≈ 7,32 para o Transformer, contra exp(2,371120) ≈ 10,71 para o bigrama;
+  - teste, macro: exp(2,050700) ≈ 7,77 contra exp(2,405078) ≈ 11,08.
+- Interpretação: o modelo hesita, em média, entre cerca de 7 caracteres plausíveis por passo.
+
+**Atenção causal**
+- Q, K e V são projeções da mesma sequência; softmax(QKᵀ/√d)·V.
+- A máscara impede que uma posição veja posições futuras (`src/models/transformer.py`).
+- Há 4 cabeças e 2 camadas.
+
+**Por que dividir os dados por nome, e não por registro?**
+- 413 nomes aparecem em mais de uma categoria. Dividir por registro poderia colocar o mesmo nome no treino e no teste, o que seria vazamento.
+- O hash SHA-256 de "42:nome" garante que cada nome fica num conjunto só (0 sobreposições).
+- Limitação: a divisão não é estratificada, embora a rubrica peça estratificação. Isso precisa ser confirmado com o professor.
+
+**Classe minoritária**
+- Bíblico feminino tem 150 nomes: 119 no treino, 15 na validação e 16 no teste.
+- O treino usa pesos inversos à frequência e a macro loss dá o mesmo peso às 5 categorias.
+- Mesmo assim, as métricas dessa categoria são ruidosas: no teste, 2,0252 com n = 16.
+
+**Como o checkpoint oficial foi escolhido**
+- Pela validação, com a decisão registrada **antes** do teste (`reports/model_selection_decision.md`).
+- O modelo maior teve validação menor (2,016554), mas o melhor resultado dele foi na última época, com uma seed só e sem ganho na avaliação heurística (4,77 contra 4,79).
+- O v2 com learning rate 1e-3 tem protocolo controlado e um terço dos parâmetros.
+
+**Diferença entre Git e DVC**
+- O Git versiona código, documentos, checkpoints pequenos, `dvc.yaml`, `dvc.lock` e `data/raw.dvc`.
+- O DVC guarda o conteúdo dos dados por hash no cache e no remote. Os dados não vão para o Git.
+- O `dvc.lock` liga cada versão do código aos hashes exatos dos dados.
+
+**MLflow e runs comparáveis**
+- As 3 runs comparáveis são as do experimento "MiniGPT - Learning Rates Controlados v2": `lr_1e-2_v2`, `lr_1e-3_v2` e `lr_1e-4_v2`.
+- Só o learning rate variou. Os pesos iniciais e a ordem dos batches foram os mesmos (tags `same_initial_weights` e `same_train_batch_order`), e o teste não foi usado.
+- Métricas por época: `train_balanced_loss`, `validation_macro_loss`, `validation_token_loss`, losses por categoria, `best_epoch` e `best_validation_macro_loss`.
+- A run `lr_1e-3_v2` (melhor validação, 2,052469) corresponde ao checkpoint oficial.
+- As 3 runs v1 são preliminares, com outro protocolo, e não devem ser comparadas com as v2.
+- Todas as runs foram importadas depois do treino.
+
+**Como funciona a API**
+- O FastAPI carrega o checkpoint oficial uma vez na inicialização.
+- O `POST /generate` valida a entrada com Pydantic (400 para condição inválida, 422 para parâmetros fora do limite).
+- A geração é autorregressiva com temperatura e top-k, a partir de `<bos>` mais o token de condição. A resposta vem dos pesos, não de valores fixos.
+
+**Reprodutibilidade**
+- Versões fixadas em `requirements.txt`; seeds fixas; `dvc.lock`.
+- A regeneração dos dados numa cópia isolada produziu os 10 artefatos byte a byte iguais (Python 3.13.17, pandas 3.1.1, pyarrow 26.0.1).
+- O backup DVC local foi validado por recuperação isolada.
+- O Docker reproduz a API.
+- Limitação: sem remote compartilhado, um clone novo precisa regenerar os dados a partir das fontes.
+
+**Limitações e próximos passos**
+- Uma única seed; convergência não comprovada; controle condicional fraco (2/25 nomes na categoria pedida, 10/25 cópias do treino); divisão não estratificada; avaliação humana não realizada; monitoramento não implementado; licença do IBGE a confirmar.
+- Próximos passos: várias seeds, mais épocas com parada antecipada, métrica de aderência à categoria, avaliação humana cega e remote DVC compartilhado após confirmar a licença.

@@ -7,6 +7,29 @@ Planejamento operacional para o desenvolvimento do projeto integrador (14/11/202
 
 ---
 
+## Situação atual (atualizada em 01/12/2026)
+
+Status por área. Algumas atividades foram concluídas fora da ordem diária planejada nas tabelas abaixo, cujas caixas não foram marcadas dia a dia.
+
+| Área | Status | Evidência / pendência |
+| :--- | :--- | :--- |
+| Coleta e análise dos dados | Concluído | 2 fontes em `data/raw/`, com proveniência e SHA-256 em `data/manifest.json`. A licença da compilação do IBGE ainda precisa ser confirmada. |
+| Preparação | Concluído | RAW, PROCESSED e CURATED: 130.254 registros e 129.837 nomes únicos; treino, validação e teste com 104.044 / 13.108 / 13.102. Divisão agrupada por nome, **não estratificada**. A regeneração numa cópia isolada produziu os mesmos bytes. |
+| Versionamento | Parcialmente concluído | Git: 14 commits, repositório público. Dados: `data/raw.dvc` e `dvc.lock`, com as mudanças de DVC ainda aguardando commit. Checkpoints no Git. |
+| Treinamento | Concluído | Bigrama e Transformer treinados do zero. Modelo oficial: `models/experiments_v2/transformer_lr_1e-3_v2.pt`, época 11, 28.836 parâmetros. |
+| Experimentos | Concluído | Learning rate v2, modelo maior e ablação sem condição (os 3 previstos), comparados pela validação. Uma única seed; convergência não comprovada. |
+| Avaliação | Parcialmente concluído | Teste final feito uma única vez no modelo oficial: macro 2,050700, token 1,990445. Avaliação qualitativa e heurística feitas. A avaliação humana cega não foi realizada; ela não é exigida pela rubrica. |
+| API | Concluído | FastAPI com `/health`, `/generate`, `/docs` e interface web, carregando o checkpoint oficial. |
+| Docker | Concluído | `Dockerfile` construído e validado localmente. A imagem não foi publicada em registry. |
+| DVC | Parcialmente concluído | `dvc.yaml` e `dvc.lock` criados (estágios `prepare_data` e `build_tokenizer`) e backup local validado, ainda **aguardando commit**. Não há remote compartilhado. |
+| Documentação | Parcialmente concluído | README, rubrica (com a matriz de evidências do guia de estudo) e cronograma atualizados. Rascunho do roteiro e das respostas no README, seção 14. As 16 respostas da rubrica ainda estão em branco. |
+| Entrega | Pendente | O repositório no GitHub é público. Falta o `ENTREGA_IA.json` na raiz: o formato não é conhecido e o schema precisa ser obtido com o professor ou responsável pelo painel. O commit das mudanças de DVC e da documentação também está pendente. |
+| Apresentação e defesa | Pendente | Faltam slides ou roteiro de telas, o ensaio cronometrado (10 a 12 minutos, segundo o guia, a confirmar com o professor) e o ensaio da demonstração. A data exata da apresentação **não está confirmada**. |
+
+A **entrega técnica** está concluída quanto ao código, aos dados, ao modelo, à avaliação, à API e ao Docker, mas ainda faltam os commits pendentes e o `ENTREGA_IA.json`. A **preparação da apresentação** está pendente.
+
+---
+
 ## Semana 1: Entender o MiniGPT (14/11 a 20/11/2026)
 
 | Data | Dia | Atividade | Tempo | Feito |

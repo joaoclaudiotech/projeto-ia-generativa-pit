@@ -49,9 +49,12 @@ def requires_dvc(*dvc_files: str):
     return pytest.mark.skipif(
         bool(missing),
         reason=(
-            f"Dados DVC ausentes ({', '.join(missing)}); "
-            "recupere-os com `dvc pull` (ou regenere com src/data/prepare_data.py "
-            "a partir de data/raw) antes de executar este teste. Ver README, secao 8.2."
+            "Dados nao disponiveis localmente "
+            f"({', '.join(path for key in missing for path in DVC_OUTPUTS[key])}). "
+            "Sao saidas do pipeline DVC (dvc.yaml/dvc.lock, a partir de data/raw.dvc): "
+            "recupere-os com `dvc pull` depois de configurar um remote DVC acessivel "
+            "(o repositorio nao define remote compartilhado) ou, com data/raw presente, "
+            "regenere-os com `dvc repro`. Ver README, secao 8.2."
         ),
     )
 

@@ -1,0 +1,59 @@
+schema: '2.0'
+stages:
+  prepare_data:
+    cmd: python src/data/prepare_data.py
+    deps:
+    - path: data/raw/ibge_name_ranking.parquet
+      hash: md5
+      md5: 3f3a61e7a739bdf3907383b82c7f76da
+      size: 1738567
+    - path: data/raw/theographic_people.json
+      hash: md5
+      md5: 6f8de570cbb80170fb601f41111c24b3
+      size: 499758
+    - path: src/data/prepare_data.py
+      hash: md5
+      md5: d696f9456e98815187df0ab297856304
+      size: 11820
+    outs:
+    - path: data/curated
+      hash: md5
+      md5: b52f897540a9c693fc1974988f8e4a4d.dir
+      size: 11584933
+      nfiles: 6
+    - path: data/processed/names_processed.csv
+      hash: md5
+      md5: 166f715531103f209b3f89ffd0d2c3ee
+      size: 9263502
+    - path: data/processed/names_processed.parquet
+      hash: md5
+      md5: 9b6ca52945434ddeb116a9d0fc297e5e
+      size: 2133116
+    - path: reports/metrics/dataset_summary.json
+      hash: md5
+      md5: 90876069c576af8eef8fc3248fbe2031
+      size: 860
+  build_tokenizer:
+    cmd: python src/data/tokenizer.py
+    deps:
+    - path: data/curated/names_test.parquet
+      hash: md5
+      md5: 25aceee34a4341292ce1960668061444
+      size: 267204
+    - path: data/curated/names_train.parquet
+      hash: md5
+      md5: c305bcec6dafa38e5fd6b30c74c23ada
+      size: 1787961
+    - path: data/curated/names_validation.parquet
+      hash: md5
+      md5: b61fb3c8649842bb023d19d62b2ab7e6
+      size: 266152
+    - path: src/data/tokenizer.py
+      hash: md5
+      md5: 50d19cae5d0adeae12b2419402ad781b
+      size: 10417
+    outs:
+    - path: data/processed/tokenizer.json
+      hash: md5
+      md5: 1d78c65049e3e6319faf86d88c25b49b
+      size: 998

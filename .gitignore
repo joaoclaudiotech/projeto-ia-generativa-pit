@@ -39,3 +39,8 @@ mlflow.db
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# Avaliacao cega: chave privada e arquivo que permite reconstruir a identidade dos modelos
+# (gitignore so evita commit acidental; nao impede leitura local)
+reports/**/CHAVE_PRIVADA_modelos.json
+reports/metrics/experiments_comparison/generation_quality_comparison.json

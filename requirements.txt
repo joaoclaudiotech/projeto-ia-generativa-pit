@@ -20,3 +20,6 @@ pytest-asyncio==1.5.0
 # MLOps: data versioning and experiment tracking
 dvc==3.67.1
 mlflow==3.18.0
+
+# Graficos e relatorios (avaliacao e comparacao de experimentos)
+matplotlib==3.11.2
